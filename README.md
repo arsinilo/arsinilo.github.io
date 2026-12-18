@@ -1,40 +1,41 @@
 # Personal website and CV
 
-One place for all the data (`data/*.yml`) → the website on GitHub Pages **and** the PDF CV, always in sync.
+Source of my personal website and of my PDF CV. All the content lives in `data/*.yml`;
+both the website (GitHub Pages) and the CV (LaTeX, moderncv) are generated from it, so they are always in sync.
 
-## How to update it
+## How it gets updated
 
 | What | How |
 |---|---|
-| **New papers** | Nothing to do. Every Monday the repo looks for new papers linked to your ORCID (and Scopus, when available). If it finds any, it opens an issue **“📄 new papers to review”** and you get a notification. Tick/untick the boxes (add, research area, highlight) and **close the issue**: the papers are added and the site updates. Close it as *not planned* to reject all. Rejected papers are never proposed again. |
+| **New papers** | Automatic. Every Monday a workflow looks for new papers linked to my ORCID. New ones show up in an issue **“📄 new papers to review”** with checkboxes (add, research area, highlight). Ticking the boxes and closing the issue adds them; closing it as *not planned* rejects all. Rejected papers are not proposed again. |
 | **Citations / h-index** | Automatic, every Monday. |
-| **New talk** | *Issues → New issue → 🎤 New talk*. Fill in the form (works on the phone; you can drag the slides PDF in). It is added straight away and the issue closes itself. |
-| **Teaching / material** | *Issues → New issue → 📚 Teaching*. You can attach material (PDFs, links) and/or a GitHub repository. If the course already exists, only the year, the material and the repo are added. |
-| **Supervised thesis** | *Issues → New issue → 🎓 Supervised thesis*. |
-| **Anything else** | Edit the YAML file directly on GitHub (pencil icon) and commit: the site rebuilds in ~2 minutes. |
+| **Talks** | *Issues → New issue → 🎤 New talk*. The form is added straight to `data/talks.yml` and the issue closes itself. |
+| **Teaching** | *Issues → New issue → 📚 Teaching*: course, year, optional material (PDFs, links) and GitHub repository. An existing course only gets the new year, material and repo. |
+| **Supervised theses** | *Issues → New issue → 🎓 Supervised thesis*. |
+| **Anything else** | Edit the YAML files directly on GitHub. Every commit rebuilds the website and the CV in ~2 minutes. |
 
-The PDF CV is at `https://<user>.github.io/cv/cv.pdf`.
+The PDF CV is always at `/cv/cv.pdf`.
 
-## What is where
+## Structure
 
 ```
 data/
-  profile.yml        name, bio, links (ORCID, Scopus…)
+  profile.yml        name, bio, links
   cv.yml             positions, education, grants & awards, schools, skills, languages
-  publications.yml   papers (type and research areas)
-  topics.yml         research areas = cards on the home page (+ keywords used to suggest them)
-  talks.yml          talks (cv: true -> included in the PDF selection)
-  teaching.yml       courses, one entry per course with its years; materials and GitHub repo optional
+  publications.yml   papers, with type and research areas
+  topics.yml         research areas (cards on the home page) and the keywords used to suggest them
+  talks.yml          talks (cv: true -> included in the selection of the PDF CV)
+  teaching.yml       courses, one entry per course with its years; materials and repos optional
   supervision.yml    co-supervised theses
   pending.yml        papers waiting for review (automatic)
   ignored.yml        rejected papers (automatic)
   metrics.json       citations and h-index (automatic)
 templates/site/      HTML pages (Jinja2)
-templates/cv/        LaTeX CV template (moderncv)
-static/              CSS, JS, and static/teaching/ for lecture PDFs
+templates/cv/        LaTeX CV template
+static/              CSS, JS, and static/teaching/ for lecture files
 build.py             builds _site/ (website + cv/cv.tex)
+scripts/             paper search, review, issue forms
 ```
 
-**Paper types** (article, review, proceedings, conference abstract, preprint) come from the databases.
-**Research areas** are suggested by matching the keywords in `data/topics.yml` with the title, or by an AI model
-if the optional `GEMINI_API_KEY` secret is set (free key from Google AI Studio). You confirm them in the review issue.
+**Paper types** (article, review, proceedings, conference abstract, preprint) come from the bibliographic databases.
+**Research areas** are suggested automatically and confirmed in the review issue.
