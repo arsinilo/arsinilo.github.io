@@ -88,14 +88,15 @@ def classify_ai(papers, topics):
               'Answer only with JSON: {"papers": [{"i": 0, "topics": ["id"], "reason": "..."}]}')
     try:
         r = requests.post("https://models.github.ai/inference/chat/completions", timeout=120,
-                          headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+                          headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
                           json={"model": os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"), "temperature": 0,
                                 "messages": [{"role": "user", "content": prompt}]})
         r.raise_for_status()
         try:
             content = r.json()["choices"][0]["message"]["content"]
         except Exception:
-            raise RuntimeError(f"unexpected response {r.status_code}: {r.text[:300]!r}")
+            raise RuntimeError(f"unexpected response {r.status_code} {r.headers.get('content-type')} {r.url}: {r.text[:300]!r}")
         m = re.search(r"\{.*\}", content, re.S)
         if not m:
             raise RuntimeError(f"no JSON in answer: {content[:300]!r}")
