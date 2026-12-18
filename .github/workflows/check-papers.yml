@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+  # riparte anche quando cambiano lo script o le aree di ricerca
+  push:
+    branches: [main]
+    paths: [scripts/fetch_papers.py, data/topics.yml]
 permissions:
   contents: write
   pull-requests: write

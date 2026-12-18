@@ -8,7 +8,7 @@
   <div class="stat"><b>{{ metrics.h_index if metrics.h_index is not none else '–' }}</b><span>h-index</span></div>
 </div>
 {% if metrics.source %}<p class="muted small">Citations from {{ metrics.source }}, updated {{ metrics.updated[:10] }}.</p>{% endif %}
-{% set labels = {'article': 'Journal articles', 'review': 'Reviews', 'proceedings': 'Proceedings', 'preprint': 'Preprints', 'thesis': 'Theses'} %}
+{% set labels = {'article': 'Journal articles', 'review': 'Reviews', 'proceedings': 'Proceedings', 'abstract': 'Conference abstracts', 'preprint': 'Preprints', 'thesis': 'Theses'} %}
 <div class="filters">
   <button class="on" data-f="all">All</button>
   {% for t in topics if t.papers %}<button data-f="{{ t.id }}" data-k="topic">{{ t.title }}</button>{% endfor %}

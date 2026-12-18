@@ -56,7 +56,21 @@ def initials(name):
 
 def suggest_topics(title, topics):
     t = (title or "").lower()
-    return [tp["id"] for tp in topics if any(k.lower() in t for k in tp.get("keywords", []))][:2]
+    def hit(k):
+        return re.search(r"(?<![a-z0-9])" + re.escape(k.lower()) + r"(?![a-z0-9])", t)
+    return [tp["id"] for tp in topics if any(hit(k) for k in tp.get("keywords", []))][:2]
+
+
+NOTES = []   # diagnostics, saved in metrics.json so they are visible in the repo
+
+
+def fix_case(title):
+    """Conference abstracts are often indexed in CAPITALS: make them readable."""
+    if title and title.upper() == title and sum(c.isalpha() for c in title) > 10:
+        small = {"a", "an", "and", "of", "for", "with", "in", "on", "the", "to", "by", "via", "from"}
+        words = title.lower().split()
+        return " ".join(w if (i and w in small) else w[:1].upper() + w[1:] for i, w in enumerate(words))
+    return title
 
 
 def classify_ai(papers, topics):
@@ -85,6 +99,7 @@ def classify_ai(papers, topics):
                 for x in out.get("papers", [])}
     except Exception as exc:
         print("AI classification unavailable, using keywords:", exc)
+        NOTES.append(f"AI classification failed: {str(exc)[:300]} {getattr(getattr(exc, 'response', None), 'text', '')[:300]}")
         return {}
 
 
@@ -176,12 +191,15 @@ def main():
 
     scopus, oa = [], []
     key = os.environ.get("SCOPUS_API_KEY")
+    if not key:
+        NOTES.append("SCOPUS_API_KEY not set")
     if key and profile.get("scopus_id"):
         try:
             scopus = from_scopus(profile["scopus_id"], key)
             print(f"Scopus: {len(scopus)} records")
         except Exception as exc:
             print("Scopus failed:", exc)
+            NOTES.append(f"Scopus failed: {str(exc)[:300]} {getattr(getattr(exc, 'response', None), 'text', '')[:300]}")
     if profile.get("orcid"):
         try:
             oa = from_openalex(profile["orcid"])
@@ -219,6 +237,9 @@ def main():
                 mine.update(type=rec["type"], journal=rec["journal"])   # preprint got published
         elif not ({k.split(":", 1)[1] for k in keys(rec)} & ignored):
             e = {k: v for k, v in rec.items() if k != "citations" and v not in ("", None, [])}
+            if e["title"].upper() == e["title"]:
+                e["type"] = "abstract"          # conference abstract published in a journal supplement
+            e["title"] = fix_case(e["title"])
             e["topics"] = suggest_topics(e["title"], topics)
             e["selected"] = False
             new.append(e)
@@ -242,6 +263,7 @@ def main():
         "total_citations": sum(cites.values()),
         "h_index": h_index(cites.values()),
         "citations_by_paper": cites,
+        "notes": NOTES,
     }
     if found:
         (DATA / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -249,7 +271,7 @@ def main():
     pubs += [{k: v for k, v in e.items() if not k.startswith("_")} for e in new]
     with pubs_path.open("w", encoding="utf-8") as f:
         f.write("# Publications. New ones arrive automatically (Scopus / ORCID) as a Pull Request.\n"
-                "# type: article | review | proceedings | preprint | thesis   (set automatically, you can override)\n"
+                "# type: article | review | proceedings | abstract | preprint | thesis   (set automatically, you can override)\n"
                 "# topics: ids from data/topics.yml (suggested automatically from the title)\n"
                 "# selected: true -> highlighted\n")
         yaml.safe_dump(pubs, f, allow_unicode=True, sort_keys=False, width=1000)

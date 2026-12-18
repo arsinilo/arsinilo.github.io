@@ -6,7 +6,7 @@
   summary: >-
     Deep-learning dose engines and end-to-end differentiable optimisation of radiotherapy
     plans: VHEE and FLASH electron therapy, proton therapy autoplanning (PRODIGIO).
-  keywords: [differentiable, treatment plan, autoplanning, dose engine, dose estimation, dose map, dose distribution, VHEE, FLASH, proton therapy, radiotherapy]
+  keywords: [differentiable, treatment plan, microbeam, dosimetry, dose prediction, autoplanning, dose engine, dose estimation, dose map, dose distribution, VHEE, FLASH, proton therapy, radiotherapy]
 - id: nuclear
   title: Low-energy nuclear interaction models
   summary: >-

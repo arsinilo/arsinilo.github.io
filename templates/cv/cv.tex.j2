@@ -57,7 +57,7 @@
 \section{Publications}
 ((* if metrics.total_citations *))\cvitem{}{((( pubs|length ))) publications, ((( metrics.total_citations ))) citations, h-index ((( metrics.h_index ))) ((( '(' ~ metrics.source ~ ', ' ~ metrics.updated[:7] ~ ')' ))).}((* endif *))
 \begin{enumerate}[label={[\arabic*]}, leftmargin=*, itemsep=2pt]
-((* for p in pubs *))
+((* for p in pubs if p.type != 'abstract' *))
   \item ((( p|authors ))), ``((( p.title|tex )))'', \textit{((( (p.journal or ('Preprint ' ~ p.year))|tex )))}((* if p.doi *)), \href{https://doi.org/((( p.doi )))}{doi:((( p.doi|tex )))}((* elif p.arxiv *)), \href{https://arxiv.org/abs/((( p.arxiv )))}{arXiv:((( p.arxiv )))}((* endif *)).
 ((* endfor *))
 \end{enumerate}
