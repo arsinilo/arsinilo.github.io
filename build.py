@@ -103,6 +103,28 @@ LATEX_SPECIAL = {"&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
                  "^": r"\textasciicircum{}", "\\": r"\textbackslash{}"}
 
 
+SAFE_UNICODE = set("–—‘’“”…€łŁ") | {chr(c) for c in range(0xA0, 0x180)}
+SUPERSCRIPTS = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+
+
+def tex_unicode(ch):
+    """pdflatex chokes on Greek letters & co.: turn them into LaTeX."""
+    if ch in SAFE_UNICODE or ord(ch) < 128:
+        return ch
+    import unicodedata
+    name = unicodedata.name(ch, "")
+    if name.startswith("GREEK"):
+        letter = name.split()[-1].lower()
+        letter = {"lamda": "lambda", "final": "varsigma"}.get(letter, letter)
+        return f"$\\{letter.capitalize() if 'CAPITAL' in name else letter}$"
+    if name.startswith("SUPERSCRIPT"):
+        return "\\textsuperscript{" + ch.translate(SUPERSCRIPTS) + "}"
+    if "HYPHEN" in name or "DASH" in name or "MINUS" in name:
+        return "-"
+    base = unicodedata.normalize("NFKD", ch).encode("ascii", "ignore").decode()
+    return base or ""
+
+
 def tex(text):
     """Escape LaTeX. Il testo tra $...$ (formule nei titoli) resta intatto."""
     if text is None:
@@ -113,7 +135,7 @@ def tex(text):
         if part.startswith("$") and part.endswith("$") and len(part) > 1:
             out.append(part)
         else:
-            out.append("".join(LATEX_SPECIAL.get(c, c) for c in part))
+            out.append("".join(LATEX_SPECIAL.get(c) or tex_unicode(c) for c in part))
     return "".join(out)
 
 
