@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Teaching – {{ profile.name }}{% endblock %}
+{% block content %}
+<h1>Teaching</h1>
+<ul class="courses">
+{% for c in teaching %}
+  <li>
+    <div class="course-head">
+      <div><b>{{ c.course }}</b>{% if c.within %} <span class="muted">· {{ c.within }}</span>{% endif %}<br>
+      <span class="muted">{{ c.role }}{% if c.institution %}, {{ c.institution }}{% endif %}</span></div>
+      <div class="years">{% for y in c.years or [] %}<span class="tag">{{ y }}</span>{% endfor %}</div>
+    </div>
+    {% if c.materials %}
+    <details><summary>Materials ({{ c.materials|length }})</summary>
+      <ul>{% for m in c.materials %}<li><a href="{{ m.url }}">{{ m.name }}</a>{% if m.year %} <span class="muted">({{ m.year }})</span>{% endif %}</li>{% endfor %}</ul>
+    </details>
+    {% endif %}
+  </li>
+{% endfor %}
+</ul>
+
+{% if supervision %}
+<h2>Supervised theses</h2>
+<ul class="theses">
+{% for s in supervision %}
+  <li><span class="date">{{ s.year }}</span><div><span class="tag">{{ s.level|capitalize }}</span> <b>{{ s.student }}</b> – {% if s.url %}<a href="{{ s.url }}">“{{ s.title }}”</a>{% else %}“{{ s.title }}”{% endif %}<br><span class="muted">{{ s.institution }}</span></div></li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

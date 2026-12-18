@@ -1,0 +1,19 @@
+# Who you are. Edit freely.
+name: Lorenzo Arsini
+title: Marie Skłodowska-Curie Postdoctoral Fellow
+affiliation: University of Oviedo
+department: ""
+email: ""                      # TODO: public email for the site
+github: arsinilo
+orcid: 0000-0002-3922-2052
+scopus_id: "57221723067"
+scholar: ""
+photo: ""                      # e.g. static/photo.jpg
+
+tagline: "Physicist working on deep learning and differentiable programming for medical physics and radiotherapy."
+
+# Short intro shown on the home page (simple Markdown)
+bio: |
+  I am a physicist working at the intersection of **Monte Carlo simulation**,
+  **deep learning** and **medical physics**. My current project, *PRODIGIO*,
+  develops differentiable, gradient-based inverse optimization for proton therapy.

@@ -1,0 +1,9 @@
+# Courses. One entry per course; list the years in `years`.
+# `materials` is optional: courses without material simply show no links.
+- course: Geant4 course
+  within: Detector and Accelerator for Particle Physics
+  role: Lecturer
+  institution: Sapienza University of Rome
+  years: ["2024"]
+  materials: []
+  #  - {name: "Lecture 1 – Geometry and materials (slides)", url: static/teaching/g4-lecture1.pdf}

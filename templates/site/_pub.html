@@ -1,0 +1,10 @@
+<li class="pub" data-type="{{ p.type }}" data-topics="{{ p.topics|join(' ') }}">
+  <div class="pub-title">{{ p.title }}</div>
+  <div class="pub-authors">{% if p.collaboration %}{{ p.collaboration }} Collaboration{% else %}{{ p|authors|safe }}{% endif %}</div>
+  <div class="pub-meta">
+    {% if p.journal %}<span class="journal">{{ p.journal }}</span>{% elif p.type == 'preprint' %}<span class="journal">Preprint ({{ p.year }})</span>{% endif %}
+    {% if p.doi %}<a class="tag" href="https://doi.org/{{ p.doi }}">DOI</a>{% endif %}
+    {% if p.arxiv %}<a class="tag" href="https://arxiv.org/abs/{{ p.arxiv }}">arXiv</a>{% endif %}
+    {% if p.citations %}<span class="tag muted">{{ p.citations }} citations</span>{% endif %}
+  </div>
+</li>

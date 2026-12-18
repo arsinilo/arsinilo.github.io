@@ -1,0 +1,67 @@
+# Publications. New ones arrive automatically (Scopus / ORCID) as a Pull Request.
+# type: article | review | proceedings | preprint | thesis   (set automatically, you can override)
+# topics: ids from data/topics.yml (suggested automatically from the title)
+# selected: true -> highlighted
+# et_al: true -> author list is incomplete here (filled in automatically when possible)
+- title: "Results of a Geant4 benchmarking study for bio-medical applications, performed with the G4-Med system"
+  authors: [P. Arce]
+  et_al: true
+  year: 2025
+  journal: "Med. Phys. 52, 2707–2761 (2025)"
+  doi: 10.1002/mp.17678
+  type: article
+  topics: [geant4]
+- title: "Comparison of Deep Learning Models for fast and accurate dose map prediction in Microbeam Radiation Therapy"
+  authors: [L. Arsini]
+  et_al: true
+  year: 2025
+  journal: "Physica Medica (2025)"
+  type: article
+  topics: [diffopt, geant4]
+- title: "Progress in end-to-end optimization of fundamental physics experimental apparata with differentiable programming"
+  authors: [M. Aehle]
+  et_al: true
+  year: 2025
+  journal: "Reviews in Physics 13, 100120 (2025)"
+  type: review
+  topics: [other]
+- title: "Reconstruction of time-activity curves in molecular radiotherapy using a Bayesian unfolding"
+  authors: [F. Nicolanti]
+  et_al: true
+  year: 2025
+  journal: "Physica Medica 135, 104980 (2025)"
+  type: article
+  topics: [other]
+- title: "Fast and precise dose estimation for Very High Energy Electron radiotherapy with Graph Neural Networks"
+  authors: [L. Arsini]
+  et_al: true
+  year: 2024
+  journal: "Front. Phys. 12 (2024)"
+  doi: 10.3389/fphy.2024.1443306
+  type: article
+  topics: [diffopt]
+  selected: true
+- title: "Nearest Neighbours Graph Variational AutoEncoder"
+  authors: [L. Arsini]
+  et_al: true
+  year: 2023
+  journal: "Algorithms 16, 143 (2023)"
+  doi: 10.3390/a16030143
+  type: article
+  topics: [other]
+- title: "Treatment planning of intracranial lesions with VHEE: comparing conventional and FLASH irradiation potential with state-of-the-art photon and proton radiotherapy"
+  authors: [A. Muscato]
+  et_al: true
+  year: 2023
+  journal: "Front. Phys. 11 (2023)"
+  doi: 10.3389/fphy.2023.1185598
+  type: article
+  topics: [diffopt]
+- title: "Prediction and visualization of Mergers and Acquisitions using Economic Complexity"
+  authors: [L. Arsini]
+  et_al: true
+  year: 2023
+  journal: "PLOS ONE 18(4), e0283217 (2023)"
+  doi: 10.1371/journal.pone.0283217
+  type: article
+  topics: [other]

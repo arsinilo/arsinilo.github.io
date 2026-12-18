@@ -1,0 +1,63 @@
+# Classic CV sections. Text in English (the CV is in English).
+positions:
+  - period: "11/2026 – present"
+    title: Marie Skłodowska-Curie Postdoctoral Fellow
+    institution: University of Oviedo, Spain
+    details: "PRODIGIO: PROton therapy DIfferentiable Gradient-based Inverse Optimization."
+  - period: "11/2024 – 10/2026"
+    title: Postdoctoral Fellow
+    institution: INFN Roma1, Italy
+    details: "Denoising of $^{23}$Na Magnetic Resonance Imaging data."
+  - period: "02/2021 – 10/2021"
+    title: Scientific Collaborator
+    institution: Centro Ricerche Enrico Fermi, Rome
+    details: "Mergers & Acquisitions with complex networks and machine learning."
+education:
+  - period: "11/2021 – 10/2024"
+    title: PhD in Physics
+    institution: Sapienza University of Rome
+    details: >-
+      Deep learning emulation of physical processes: deep-learning dose engine and differentiable
+      treatment plan optimisation for very high energy electron radiotherapy; hybrid deep learning
+      and classical low-energy nuclear interaction models.
+      Supervisors: Prof. Carlo Mancini-Terracciano (Sapienza), Dr. Barbara Caccia (ISS).
+      Secondment: 4 months at the University of Wollongong, Australia (Prof. Susanna Guatelli).
+      Final mark: *Ottimo con lode*.
+  - period: "11/2018 – 01/2021"
+    title: Master's Degree in Physics
+    institution: Sapienza University of Rome
+    details: >-
+      Theoretical curriculum (Statistical Mechanics and Complex Systems). Thesis: Network theory
+      for Mergers & Acquisitions. Supervisors: Prof. Luciano Pietronero, Dr. Andrea Zaccaria.
+      110/110 *cum laude*.
+  - period: "11/2015 – 10/2018"
+    title: Bachelor's Degree in Physics
+    institution: Sapienza University of Rome
+    details: >-
+      Thesis: Scattering theory in non-relativistic quantum mechanics. Supervisor: Prof. Roberto
+      Bonciani. 110/110 *cum laude*.
+# Grants, funded projects, awards. kind: grant | project | award | membership
+awards:
+  - {year: "Sep. 2025", kind: grant, title: "Early Career Researcher Grant", details: "European Nuclear Physics Conference 2025 (EuNPC 2025)."}
+  - {year: "Jun. 2024", kind: grant, title: "EURADOS Young Scientist Conference Support", details: "5th European Congress of Medical Physics (ECMP 2024)."}
+  - {year: "Apr. 2024", kind: project, title: "PI of RaDiOpt", details: "Radiotherapy Differentiable Optimization. Cineca ISCRA type C, 40,000 GPU hours."}
+  - {year: "Since 2023", kind: membership, title: "Member of the Geant4 International Collaboration", details: ""}
+  - {year: "Dec. 2023", kind: project, title: "PI, Sapienza Research Starting Grant", details: "Deep-learning-based treatment planning optimization for novel radiotherapy techniques (2,000 €)."}
+  - {year: "Jun. 2023", kind: grant, title: "Young Participants Grant", details: "XX Seminar on Software for Nuclear, Subnuclear and Applied Physics, Alghero."}
+  - {year: "Apr. 2023", kind: project, title: "PI of DEMoS", details: "Deep learning for the Emulation of MOntecarlo Simulations. Cineca ISCRA type C, 16,000 core hours."}
+  - {year: "Feb. 2023", kind: project, title: "PI of DeLOR", details: "DEep Learning Optimization of Radiotherapy treatments. Sapienza Individual Mobility Grant abroad (2,100 €)."}
+  - {year: "Sep. 2022", kind: grant, title: "Young Participants Support", details: "Second MODE Workshop on Differentiable Programming for Experiment Design, Crete."}
+schools:
+  - {year: "Jun. 2023", title: "Geant4 Course, 20th Seminar on Software for Nuclear, Sub-nuclear and Applied Physics", place: "Alghero"}
+  - {year: "May 2023", title: "Introduction to Scientific and Technical Computing in C++", place: "Cineca"}
+  - {year: "Mar. 2023", title: "Introduction to Scientific and Technical Computing in C", place: "Cineca"}
+  - {year: "Mar. 2023", title: "Geant4 Beginners Course", place: "CERN"}
+  - {year: "Jun. 2022", title: "Statistical Physics of Deep Learning", place: "Lake Como School of Advanced Studies"}
+  - {year: "2021", title: "Machine Learning online course", place: "Coursera, Stanford Online"}
+service: []
+skills:
+  - "Excellent knowledge: Python (including PyTorch), MATLAB, C++, Geant4"
+  - "Good knowledge: C"
+languages:
+  - {label: Italian, value: Mother tongue}
+  - {label: English, value: "Excellent knowledge (written and oral). Cambridge English Level 2 Certificate in ESOL International (Advanced), 2015"}

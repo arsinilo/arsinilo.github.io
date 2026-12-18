@@ -1,0 +1,21 @@
+name: 🎓 Supervised thesis
+description: Add a bachelor / master / PhD thesis you (co-)supervised
+title: "Thesis: "
+labels: [tesi]
+body:
+  - type: input
+    attributes: { label: Student }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: Level, options: [bachelor, master, phd] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Thesis title }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Institution }
+  - type: input
+    attributes: { label: Year, placeholder: "2026" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Link, description: "Optional: link to the thesis" }

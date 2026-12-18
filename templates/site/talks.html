@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Talks – {{ profile.name }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<h1>Talks</h1>
+<p class="muted">{{ talks|length }} talks in {{ talks|map(attribute='country')|unique|list|length }} countries.</p>
+<div id="map"></div>
+{% for year, items in talks|groupby(attribute='date.year')|reverse %}
+<h3 class="year">{{ year }}</h3>
+<ul class="talks">
+{% for t in items %}
+  <li>
+    <span class="date">{{ t.date.strftime('%b') }}</span>
+    <div>
+      <b>{{ t.title }}</b>{% if t.type not in ['talk'] %} <span class="tag muted">{{ t.type }}</span>{% endif %}<br>
+      <span class="muted">{% if t.url %}<a href="{{ t.url }}">{{ t.event }}</a>{% else %}{{ t.event }}{% endif %}, {{ t.city }}{% if t.country and t.country != t.city %}, {{ t.country }}{% endif %}</span>
+      {% if t.slides %} · <a href="{{ t.slides }}">slides</a>{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% endfor %}
+{% endblock %}
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="static/charts.js"></script>
+{% endblock %}

@@ -1,0 +1,23 @@
+name: 📚 Teaching
+description: Add a course (or a new year / new material to an existing course)
+title: "Teaching: "
+labels: [didattica]
+body:
+  - type: markdown
+    attributes: { value: "If the course already exists (same name) the year and materials are added to it instead of creating a new entry." }
+  - type: input
+    attributes: { label: Course }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Within, description: "Parent course / programme, if any" }
+  - type: input
+    attributes: { label: Role, placeholder: "Lecturer / Teaching assistant / Tutor" }
+  - type: input
+    attributes: { label: Institution }
+  - type: input
+    attributes: { label: Year, placeholder: "2025/26" }
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Materials
+      description: "Optional. One per line: drag PDFs here or paste links, with a name. E.g. Lecture 1 – geometry https://..."

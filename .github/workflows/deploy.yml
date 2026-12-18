@@ -1,0 +1,40 @@
+# Ad ogni modifica su main: genera sito + CV PDF e pubblica su GitHub Pages
+name: Build e pubblica
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - name: Compila il CV
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv.tex
+          working_directory: _site/cv
+      # Il CV PDF è sempre scaricabile da Actions -> ultima esecuzione -> Artifacts
+      - uses: actions/upload-artifact@v4
+        with: { name: cv-pdf, path: _site/cv/cv.pdf }
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+  deploy:
+    needs: build
+    # Il sito va online solo quando imposti la variabile PUBLISH_SITE=true
+    # (Settings -> Secrets and variables -> Actions -> Variables), dopo aver reso pubblico il repo.
+    if: vars.PUBLISH_SITE == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

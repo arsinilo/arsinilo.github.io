@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block hero %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>{{ profile.name }}</h1>
+    <p class="subtitle">{{ profile.title }}{% if profile.affiliation %} · {{ profile.affiliation }}{% endif %}</p>
+    <p class="tagline">{{ profile.tagline }}</p>
+    <p class="links">
+      {% if profile.email %}<a href="mailto:{{ profile.email }}">Email</a>{% endif %}
+      {% if profile.orcid %}<a href="https://orcid.org/{{ profile.orcid }}">ORCID</a>{% endif %}
+      {% if profile.scopus_id %}<a href="https://www.scopus.com/authid/detail.uri?authorId={{ profile.scopus_id }}">Scopus</a>{% endif %}
+      {% if profile.scholar %}<a href="{{ profile.scholar }}">Scholar</a>{% endif %}
+      {% if profile.github %}<a href="https://github.com/{{ profile.github }}">GitHub</a>{% endif %}
+      <a class="cta" href="cv/cv.pdf">CV (PDF)</a>
+    </p>
+  </div>
+  {% if profile.photo %}<img class="photo" src="{{ profile.photo }}" alt="{{ profile.name }}">
+  {% else %}
+  <svg class="isodose" viewBox="0 0 300 260" aria-hidden="true">
+    {% set cols = ['#3b4cc0','#4f8fd6','#4fb3a9','#9ccb5e','#f2c14e','#ef7d3c','#d7263d'] %}
+    {% for c in cols %}{% set k = loop.index0 %}
+    <ellipse cx="{{ 150 + k*6 }}" cy="{{ 130 - k*3 }}" rx="{{ 140 - k*19 }}" ry="{{ 105 - k*14 }}" transform="rotate({{ -18 + k*4 }} 150 130)" fill="{{ c }}" fill-opacity="{{ 0.06 + k*0.02 }}" stroke="{{ c }}" stroke-width="2"/>
+    {% endfor %}
+  </svg>
+  {% endif %}
+</section>
+{% endblock %}
+{% block content %}
+<section class="intro">
+  <div>{{ profile.bio|md|safe }}</div>
+  <ol class="career">
+    {% for e in (cv.positions or []) + (cv.education or []) %}
+    <li{% if loop.first %} class="now"{% endif %}>
+      <span class="when">{{ e.period }}</span>
+      <span class="what"><b>{{ e.title }}</b>, {{ e.institution }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section>
+  <h2>Research</h2>
+  <div class="topics">
+  {% for t in topics %}
+    <article class="topic" id="{{ t.id }}">
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.summary }}</p>
+      {% if t.papers %}
+      {% set p = t.papers[0] %}
+      <p class="latest"><span class="muted">Latest:</span> <a href="{{ 'https://doi.org/' ~ p.doi if p.doi else ('https://arxiv.org/abs/' ~ p.arxiv if p.arxiv else 'publications.html#' ~ t.id) }}">{{ p.title }}</a> <span class="muted">({{ p.year }})</span></p>
+      <a class="more" href="publications.html#{{ t.id }}">{{ t.papers|length }} paper{{ 's' if t.papers|length > 1 }} →</a>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Recent talks</h2>
+  <ul class="list">
+  {% for t in talks[:4] %}
+    <li><span class="date">{{ t.date.strftime('%b %Y') }}</span> <span><b>{{ t.title }}</b><br><span class="muted">{{ t.event }}, {{ t.city }}</span></span></li>
+  {% endfor %}
+  </ul>
+  <p><a href="talks.html">All {{ talks|length }} talks and the map →</a></p>
+</section>
+{% endblock %}

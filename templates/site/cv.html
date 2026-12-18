@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}CV – {{ profile.name }}{% endblock %}
+{% block content %}
+<h1>Curriculum Vitae <a class="btn" href="cv/cv.pdf">Download PDF</a></h1>
+{% macro entries(items) %}
+<dl class="cv">{% for e in items %}
+  <dt>{{ e.period or e.year }}</dt>
+  <dd><b>{{ e.title }}</b>{% if e.institution %}, {{ e.institution }}{% endif %}{% if e.place %}, {{ e.place }}{% endif %}
+  {% if e.details %}<br><span class="muted">{{ e.details|mds|safe }}</span>{% endif %}</dd>
+{% endfor %}</dl>
+{% endmacro %}
+<h2>Professional experience</h2>{{ entries(cv.positions or []) }}
+<h2>Education</h2>{{ entries(cv.education or []) }}
+{% set aw = cv.awards or [] %}
+{% if aw %}
+<h2>Grants, projects and awards</h2>
+{% set pi = aw|selectattr('kind', 'equalto', 'project')|list %}
+{% if pi %}<h3>Projects as PI</h3>{{ entries(pi) }}{% endif %}
+{% set gr = aw|rejectattr('kind', 'equalto', 'project')|list %}
+{% if gr %}<h3>Grants, awards and memberships</h3>{{ entries(gr) }}{% endif %}
+{% endif %}
+<h2>Publications</h2>
+<p>{{ pubs|length }} publications{% if metrics.total_citations %}, {{ metrics.total_citations }} citations, h-index {{ metrics.h_index }}{% endif %}. <a href="publications.html">Full list →</a></p>
+<h2>Talks</h2>
+<p>{{ talks|length }} talks at international conferences and meetings. <a href="talks.html">Full list →</a></p>
+{% if teaching or supervision %}<h2>Teaching and supervision</h2>
+<dl class="cv">{% for c in teaching %}<dt>{{ (c.years or [])|join(', ') }}</dt><dd><b>{{ c.course }}</b>{% if c.within %} ({{ c.within }}){% endif %}, {{ c.institution }}</dd>{% endfor %}
+{% for s in supervision %}<dt>{{ s.year }}</dt><dd>{{ s.level|capitalize }} thesis co-supervision: {{ s.student }}, “{{ s.title }}”</dd>{% endfor %}</dl>{% endif %}
+{% if cv.schools %}<h2>Courses and schools</h2>{{ entries(cv.schools) }}{% endif %}
+{% if cv.service %}<h2>Service</h2><ul>{% for s in cv.service %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+{% if cv.skills %}<h2>Computing skills</h2><ul>{% for s in cv.skills %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+{% if cv.languages %}<h2>Languages</h2><dl class="cv">{% for s in cv.languages %}<dt>{{ s.label }}</dt><dd>{{ s.value }}</dd>{% endfor %}</dl>{% endif %}
+{% endblock %}

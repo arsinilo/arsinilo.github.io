@@ -1,0 +1,28 @@
+name: 🎤 New talk
+description: Add a talk, seminar or poster to the site and CV
+title: "Talk: "
+labels: [talk]
+body:
+  - type: input
+    attributes: { label: Title }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Event, description: "Conference / workshop / seminar name" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: City }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Country }
+  - type: input
+    attributes: { label: Date, description: "YYYY-MM-DD (use 01 if you only know the month)", placeholder: "2026-07-20" }
+    validations: { required: true }
+  - type: dropdown
+    attributes:
+      label: Type
+      options: [talk, short talk, invited, seminar, poster, outreach]
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Slides, description: "Optional: drag the PDF here or paste a link" }
+  - type: input
+    attributes: { label: Event link }

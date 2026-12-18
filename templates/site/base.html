@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }}{% endblock %}</title>
+  <meta name="description" content="{{ profile.name }} – {{ profile.title }}, {{ profile.affiliation }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+  <link rel="stylesheet" href="static/style.css">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html">{{ profile.name }}</a>
+    <nav>
+      {% for f, label in nav %}<a href="{{ f }}"{% if f == page %} class="active"{% endif %}>{{ label }}</a>{% endfor %}
+    </nav>
+  </header>
+  {% block hero %}{% endblock %}
+  <main>{% block content %}{% endblock %}</main>
+  <footer>
+    <span>© {{ today.year }} {{ profile.name }}</span>
+    <span>Last updated {{ today.strftime("%B %Y") }}</span>
+  </footer>
+  <script>window.SITE = {{ charts_json|safe }};</script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
