@@ -90,10 +90,16 @@ def classify_ai(papers, topics):
         r = requests.post("https://models.github.ai/inference/chat/completions", timeout=120,
                           headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
                           json={"model": os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"), "temperature": 0,
-                                "response_format": {"type": "json_object"},
                                 "messages": [{"role": "user", "content": prompt}]})
         r.raise_for_status()
-        out = json.loads(r.json()["choices"][0]["message"]["content"])
+        try:
+            content = r.json()["choices"][0]["message"]["content"]
+        except Exception:
+            raise RuntimeError(f"unexpected response {r.status_code}: {r.text[:300]!r}")
+        m = re.search(r"\{.*\}", content, re.S)
+        if not m:
+            raise RuntimeError(f"no JSON in answer: {content[:300]!r}")
+        out = json.loads(m.group(0))
         valid = {t["id"] for t in topics}
         return {int(x["i"]): ([t for t in x.get("topics", []) if t in valid][:2], x.get("reason", ""))
                 for x in out.get("papers", [])}
