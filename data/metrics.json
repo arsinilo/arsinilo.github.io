@@ -1,17 +1,27 @@
 {
- "updated": "2026-12-18T16:11:49+00:00",
+ "updated": "2026-12-18T16:26:13+00:00",
  "source": "OpenAlex",
- "total_citations": 108,
- "h_index": 5,
+ "total_citations": 215,
+ "h_index": 6,
  "citations_by_paper": {
+  "10.3390/nu13020358": 96,
   "10.1002/mp.17678": 36,
+  "10.48550/arxiv.2603.26613": 7,
   "10.1016/j.revip.2025.100120": 15,
+  "10.1016/j.ijpt.2026.101967": 1,
   "10.3389/fphy.2023.1185598": 24,
   "10.1016/j.ejmp.2025.105012": 6,
   "10.1371/journal.pone.0283217": 16,
   "10.3389/fphy.2024.1443306": 5,
   "10.1016/j.ejmp.2025.104980": 1,
-  "10.3390/a16030143": 5
+  "10.1016/j.ejmp.2025.105198": 1,
+  "10.3390/a16030143": 5,
+  "10.1016/j.ijpt.2024.100341": 2,
+  "10.1016/s0167-8140(23)08399-8": 0,
+  "10.1016/j.ejmp.2024.103487": 0,
+  "10.1016/j.ejmp.2026.105896": 0,
+  "10.5281/zenodo.21717807": 0,
+  "10.1016/j.ejmp.2026.107183": 0
  },
  "notes": [
   "Scopus failed: 403 Client Error: Forbidden for url: https://api.elsevier.com/content/search/scopus?query=AU-ID%2857221723067%29&count=25&start=0&sort=-coverDate {\"service-error\":{\"status\":{\"statusCode\":\"AUTHENTICATION_ERROR\",\"statusText\":\"Requestor configuration settings insufficient for access to this resource.\"}}}"
