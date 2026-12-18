@@ -26,7 +26,19 @@ jobs:
         run: python scripts/fetch_papers.py
         env:
           SCOPUS_API_KEY: "${{ secrets.SCOPUS_API_KEY }}"
-          GITHUB_TOKEN: "${{ github.token }}"
+      # Un modello AI gratuito (GitHub Models) propone l'area di ricerca dei paper nuovi
+      - id: ai
+        if: steps.fetch.outputs.new_papers != '0'
+        continue-on-error: true
+        uses: actions/ai-inference@v1
+        with:
+          prompt-file: ${{ runner.temp }}/ai_prompt.txt
+          model: openai/gpt-4.1-mini
+          max-tokens: 2000
+      - id: apply
+        if: steps.fetch.outputs.new_papers != '0'
+        continue-on-error: true
+        run: python scripts/apply_ai.py "${{ steps.ai.outputs.response-file }}"
       # Le citazioni si aggiornano da sole, direttamente su main
       - name: Salva metriche
         run: |
@@ -50,7 +62,7 @@ jobs:
           body: |
             Ho trovato questi paper a tuo nome (Scopus / ORCID). Può contenere anche completamenti automatici di paper già presenti (es. lista autori, preprint diventato articolo).
 
-            ${{ steps.fetch.outputs.new_titles }}
+            ${{ steps.apply.outputs.new_titles || steps.fetch.outputs.new_titles }}
 
             **Cosa fare:**
             - tutti giusti → *Merge*

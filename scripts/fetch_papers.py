@@ -73,41 +73,14 @@ def fix_case(title):
     return title
 
 
-def classify_ai(papers, topics):
-    """Ask a free model on GitHub Models (uses the workflow's GITHUB_TOKEN) to pick topics.
-    Returns {index: (topics, reason)}; empty dict if unavailable."""
-    token = os.environ.get("GITHUB_TOKEN")
-    if not token or not papers:
-        return {}
+def ai_prompt(papers, topics):
     areas = "\n".join(f"- {t['id']}: {t['title']}. {t.get('summary', '')}" for t in topics)
     items = "\n\n".join(f"[{i}] {p['title']}\nVenue: {p.get('journal') or p.get('type')}\n"
                          f"Abstract: {(p.get('_abstract') or 'n/a')[:1500]}" for i, p in enumerate(papers))
-    prompt = (f"You classify physics papers into the research areas of a researcher's website.\n"
-              f"Areas:\n{areas}\n\nPapers:\n{items}\n\n"
-              "For each paper choose 1 or 2 area ids (use 'other' if nothing fits) and give a one-sentence reason. "
-              'Answer only with JSON: {"papers": [{"i": 0, "topics": ["id"], "reason": "..."}]}')
-    try:
-        r = requests.post("https://models.github.ai/inference/chat/completions", timeout=120,
-                          headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                                   "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"},
-                          json={"model": os.environ.get("AI_MODEL", "openai/gpt-4.1-mini"), "temperature": 0,
-                                "messages": [{"role": "user", "content": prompt}]})
-        r.raise_for_status()
-        try:
-            content = r.json()["choices"][0]["message"]["content"]
-        except Exception:
-            raise RuntimeError(f"unexpected response {r.status_code} {r.headers.get('content-type')} {r.url}: {r.text[:300]!r}")
-        m = re.search(r"\{.*\}", content, re.S)
-        if not m:
-            raise RuntimeError(f"no JSON in answer: {content[:300]!r}")
-        out = json.loads(m.group(0))
-        valid = {t["id"] for t in topics}
-        return {int(x["i"]): ([t for t in x.get("topics", []) if t in valid][:2], x.get("reason", ""))
-                for x in out.get("papers", [])}
-    except Exception as exc:
-        print("AI classification unavailable, using keywords:", exc)
-        NOTES.append(f"AI classification failed: {str(exc)[:300]} {getattr(getattr(exc, 'response', None), 'text', '')[:300]}")
-        return {}
+    return (f"You classify physics papers into the research areas of a researcher's website.\n"
+            f"Areas:\n{areas}\n\nPapers:\n{items}\n\n"
+            "For each paper choose 1 or 2 area ids (use 'other' if nothing fits) and give a one-sentence reason. "
+            'Answer only with JSON, no code fences: {"papers": [{"i": 0, "topics": ["id"], "reason": "..."}]}')
 
 
 def h_index(counts):
@@ -251,14 +224,10 @@ def main():
             e["selected"] = False
             new.append(e)
 
-    ai = classify_ai(new, topics)
-    for i, e in enumerate(new):
-        if ai.get(i) and ai[i][0]:
-            e["topics"], e["_why"] = ai[i][0], "AI: " + ai[i][1]
-        elif e["topics"]:
-            e["_why"] = "keywords in the title"
-        else:
-            e["_why"] = "no match, please choose"
+    for e in new:
+        e["_why"] = "keywords in the title" if e["topics"] else "no match, please choose"
+    if new:  # the workflow asks a free AI model (actions/ai-inference) and then runs apply_ai.py
+        Path(os.environ.get("RUNNER_TEMP", "/tmp"), "ai_prompt.txt").write_text(ai_prompt(new, topics), encoding="utf-8")
 
     def pid(p):
         return norm_doi(p.get("doi")) or p.get("scopus") or p.get("openalex") or norm_title(p.get("title"))
@@ -290,11 +259,17 @@ def main():
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"new_papers={len(new)}\n")
             fh.write(f"new_ids={','.join(pid(e) for e in new)}\n")
-            fh.write("new_titles<<EOF\n" + "\n".join(
-                f"- **{e['title']}** ({e['year']})" + (f" · https://doi.org/{e['doi']}" if e.get("doi") else "")
-                + f"\n  - topics: `{', '.join(e['topics']) or '—'}` ({e['_why']})"
-                for e in new) + "\nEOF\n")
+            fh.write("new_titles<<EOF\n" + pr_list(new) + "\nEOF\n")
+    Path(os.environ.get("RUNNER_TEMP", "/tmp"), "new_papers.json").write_text(
+        json.dumps([{"id": pid(e), "title": e["title"], "year": e["year"], "doi": e.get("doi", ""),
+                     "topics": e["topics"], "why": e["_why"]} for e in new]), encoding="utf-8")
 
+
+def pr_list(new):
+    return "\n".join(
+        f"- **{e['title']}** ({e['year']})" + (f" · https://doi.org/{e['doi']}" if e.get("doi") else "")
+        + f"\n  - topics: `{', '.join(e['topics']) or '—'}` ({e.get('_why') or e.get('why')})"
+        for e in new)
 
 if __name__ == "__main__":
     main()
