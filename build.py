@@ -57,12 +57,18 @@ def load_all():
         t["papers"] = [p for p in pubs if t["id"] in p["topics"]]
     supervision.sort(key=lambda s: int(s.get("year") or 0), reverse=True)
 
+    def start(e):  # "11/2021 – 10/2024" -> (2021, 11)
+        m = re.search(r"(?:(\d{1,2})/)?(\d{4})", str(e.get("period", "")))
+        return (int(m.group(2)), int(m.group(1) or 0)) if m else (0, 0)
+    # home page timeline: positions and degrees together, most recent first
+    career = sorted((cv.get("positions") or []) + (cv.get("education") or []), key=start, reverse=True)
+
     for t in talks:
         t["date"] = as_date(t["date"])
     talks.sort(key=lambda t: t["date"], reverse=True)
 
     return dict(profile=profile, pubs=pubs, talks=talks, teaching=teaching, supervision=supervision,
-                topics=topics, cv=cv, metrics=metrics, today=dt.date.today())
+                topics=topics, career=career, cv=cv, metrics=metrics, today=dt.date.today())
 
 
 def paper_id(p):

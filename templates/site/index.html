@@ -29,7 +29,7 @@
 <section class="intro">
   <div>{{ profile.bio|md|safe }}</div>
   <ol class="career">
-    {% for e in (cv.positions or []) + (cv.education or []) %}
+    {% for e in career %}
     <li{% if loop.first %} class="now"{% endif %}>
       <span class="when">{{ e.period }}</span>
       <span class="what"><b>{{ e.title }}</b>, {{ e.institution }}</span>
