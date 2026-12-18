@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:30:02+00:00",
+ "updated": "2026-12-18T15:32:45+00:00",
  "source": "OpenAlex",
  "total_citations": 108,
  "h_index": 5,
@@ -12,5 +12,9 @@
   "10.3389/fphy.2024.1443306": 5,
   "10.1016/j.ejmp.2025.104980": 1,
   "10.3390/a16030143": 5
- }
+ },
+ "notes": [
+  "Scopus failed: 403 Client Error: Forbidden for url: https://api.elsevier.com/content/search/scopus?query=AU-ID%2857221723067%29&count=25&start=0&sort=-coverDate {\"service-error\":{\"status\":{\"statusCode\":\"AUTHENTICATION_ERROR\",\"statusText\":\"Requestor configuration settings insufficient for access to this resource.\"}}}",
+  "AI classification failed: Expecting value: line 1 column 1 (char 0) "
+ ]
 }
