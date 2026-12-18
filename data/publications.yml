@@ -1,67 +1,580 @@
 # Publications. New ones arrive automatically (Scopus / ORCID) as a Pull Request.
-# type: article | review | proceedings | preprint | thesis   (set automatically, you can override)
+# type: article | review | proceedings | abstract | preprint | thesis   (set automatically, you can override)
 # topics: ids from data/topics.yml (suggested automatically from the title)
 # selected: true -> highlighted
-# et_al: true -> author list is incomplete here (filled in automatically when possible)
-- title: "Results of a Geant4 benchmarking study for bio-medical applications, performed with the G4-Med system"
-  authors: [P. Arce]
-  et_al: true
+- title: Results of a Geant4 benchmarking study for bio-medical applications, performed with the G4-Med system
+  authors:
+  - P. E. Arce
+  - J. W. Archer
+  - L. Arsini
+  - A. Bagulya
+  - D. Bolst
+  - J. M. C. Brown
+  - B. Caccia
+  - A. Chacon
+  - G. A. P. Cirrone
+  - M. A. Cortés-Giraldo
+  - D. L. Cutajar
+  - G. Cuttone
+  - P. Dondero
+  - A. Dotti
+  - B. Faddegon
+  - S. Fattori
+  - C. Fedon
+  - S. Guatelli
+  - A. Haga
+  - S. Incerti
+  - V. Ivanchenko
+  - D. Konstantinov
+  - I. Kyriakou
+  - A. T. Le
+  - Z. Li
+  - M. Maire
+  - A. L. Malaroda
+  - C. Mancini-Terracciano
+  - A. MANTERO
+  - C. Michelet
+  - G. Milluzzo
+  - F. Nicolanti
+  - M. Novak
+  - C. Omachi
+  - L. Pandola
+  - J. H. Pensavalle
+  - Á. Perales
+  - Y. Perrot
+  - G. Petringa
+  - S. Pozzi
+  - J. M. Quesada
+  - J. Ramos‐Méndez
+  - F. ROMANO
+  - A. B. Rosenfeld
+  - M. Safavi‐Naeini
+  - D. Sakata
+  - L. G. Sarmiento
+  - T. Sasaki
+  - Y. Sato
+  - A. Sciuto
+  - I. Sechopoulos
+  - E. C. Simpson
+  - R. Stanzani
+  - A. Tomal
+  - T. Toshito
+  - H. N. Tran
+  - C. White
+  - D. H. Wright
+  et_al: false
   year: 2025
-  journal: "Med. Phys. 52, 2707–2761 (2025)"
+  journal: Med. Phys. 52, 2707–2761 (2025)
   doi: 10.1002/mp.17678
   type: article
-  topics: [geant4]
-- title: "Comparison of Deep Learning Models for fast and accurate dose map prediction in Microbeam Radiation Therapy"
-  authors: [L. Arsini]
-  et_al: true
+  topics:
+  - geant4
+  openalex: W4407848404
+- title: Comparison of Deep Learning Models for fast and accurate dose map prediction in Microbeam Radiation Therapy
+  authors:
+  - L. Arsini
+  - J. Humphreys
+  - C. White
+  - F. Mentzel
+  - J. Paino
+  - D. Bolst
+  - B. Caccia
+  - M. Cameron
+  - A. Ciardiello
+  - S. Corde
+  - E. Engels
+  - S. Giagu
+  - A. B. Rosenfeld
+  - M. Tehei
+  - A. C. Tsoi
+  - S. Vogel
+  - M. Lerch
+  - M. Hagenbuchner
+  - S. Guatelli
+  - C. M. Terracciano
+  et_al: false
   year: 2025
-  journal: "Physica Medica (2025)"
+  journal: Physica Medica (2025)
   type: article
-  topics: [diffopt, geant4]
-- title: "Progress in end-to-end optimization of fundamental physics experimental apparata with differentiable programming"
-  authors: [M. Aehle]
-  et_al: true
+  topics:
+  - diffopt
+  - geant4
+  doi: 10.1016/j.ejmp.2025.105012
+  openalex: W4411847742
+- title: Progress in end-to-end optimization of fundamental physics experimental apparata with differentiable programming
+  authors:
+  - M. Aehle
+  - L. Arsini
+  - R. B. Barreiro
+  - A. Belias
+  - A. S. Boldyrev
+  - F. Bury
+  - S. Cebrián
+  - A. V. Demin
+  - J. E. Dickinson
+  - J. N. Donini
+  - T. Dorigo
+  - M. Doro
+  - N. R. Gauger
+  - A. Giammanco
+  - L. Gray
+  - B. S. González
+  - V. Kain
+  - J. Kieseler
+  - L. Kusch
+  - M. Liwicki
+  - G. Maier
+  - F. Nardi
+  - F. Ratnikov
+  - R. Roussel
+  - R. R. d. Austri
+  - F. Sandin
+  - M. Schenk
+  - B. Scarpa
+  - P. Silva
+  - G. C. Strong
+  - P. Vischia
+  et_al: false
   year: 2025
-  journal: "Reviews in Physics 13, 100120 (2025)"
+  journal: Reviews in Physics 13, 100120 (2025)
   type: review
-  topics: [other]
-- title: "Reconstruction of time-activity curves in molecular radiotherapy using a Bayesian unfolding"
-  authors: [F. Nicolanti]
-  et_al: true
+  topics:
+  - other
+  doi: 10.1016/j.revip.2025.100120
+  openalex: W4410030775
+- title: Reconstruction of time-activity curves in molecular radiotherapy using a Bayesian unfolding
+  authors:
+  - F. Nicolanti
+  - L. Arsini
+  - L. Campana
+  - F. Collamati
+  - R. Faccini
+  - R. Mirabelli
+  - S. Morganti
+  - E. S. Camillocci
+  - C. M. Terracciano
+  et_al: false
   year: 2025
-  journal: "Physica Medica 135, 104980 (2025)"
+  journal: Physica Medica 135, 104980 (2025)
   type: article
-  topics: [other]
-- title: "Fast and precise dose estimation for Very High Energy Electron radiotherapy with Graph Neural Networks"
-  authors: [L. Arsini]
-  et_al: true
+  topics:
+  - other
+  doi: 10.1016/j.ejmp.2025.104980
+  openalex: W4411046838
+- title: Fast and precise dose estimation for Very High Energy Electron radiotherapy with Graph Neural Networks
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - A. D. Gregorio
+  - G. Franciosini
+  - S. Giagu
+  - S. Guatelli
+  - A. Muscato
+  - F. Nicolanti
+  - J. Paino
+  - A. Schiavi
+  - C. Mancini-Terracciano
+  et_al: false
   year: 2024
-  journal: "Front. Phys. 12 (2024)"
+  journal: Front. Phys. 12 (2024)
   doi: 10.3389/fphy.2024.1443306
   type: article
-  topics: [diffopt]
+  topics:
+  - diffopt
   selected: true
-- title: "Nearest Neighbours Graph Variational AutoEncoder"
-  authors: [L. Arsini]
-  et_al: true
+  openalex: W4404555667
+- title: Nearest Neighbours Graph Variational AutoEncoder
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - S. Giagu
+  - C. Mancini-Terracciano
+  et_al: false
   year: 2023
-  journal: "Algorithms 16, 143 (2023)"
+  journal: Algorithms 16, 143 (2023)
   doi: 10.3390/a16030143
   type: article
-  topics: [other]
-- title: "Treatment planning of intracranial lesions with VHEE: comparing conventional and FLASH irradiation potential with state-of-the-art photon and proton radiotherapy"
-  authors: [A. Muscato]
-  et_al: true
+  topics:
+  - other
+  openalex: W4323362814
+- title: 'Treatment planning of intracranial lesions with VHEE: comparing conventional and FLASH irradiation potential with state-of-the-art photon and proton radiotherapy'
+  authors:
+  - A. Muscato
+  - L. Arsini
+  - G. Battistoni
+  - L. Campana
+  - D. N. Carlotti
+  - F. D. Felice
+  - A. D. Gregorio
+  - M. D. Simoni
+  - C. D. Felice
+  - Y. Dong
+  - G. Franciosini
+  - M. Marafini
+  - I. Mattei
+  - R. Mirabelli
+  - S. Muraro
+  - M. Pacilio
+  - L. Palumbo
+  - V. Patera
+  - A. Schiavi
+  - A. Sciubba
+  - M. Schwarz
+  - S. Sorbino
+  - V. Tombolini
+  - M. Toppi
+  - G. Traini
+  - A. Trigilio
+  - A. Sarti
+  et_al: false
   year: 2023
-  journal: "Front. Phys. 11 (2023)"
+  journal: Front. Phys. 11 (2023)
   doi: 10.3389/fphy.2023.1185598
   type: article
-  topics: [diffopt]
-- title: "Prediction and visualization of Mergers and Acquisitions using Economic Complexity"
-  authors: [L. Arsini]
-  et_al: true
+  topics:
+  - diffopt
+  openalex: W4383343382
+- title: Prediction and visualization of Mergers and Acquisitions using Economic Complexity
+  authors:
+  - L. Arsini
+  - M. Straccamore
+  - A. Zaccaria
+  et_al: false
   year: 2023
-  journal: "PLOS ONE 18(4), e0283217 (2023)"
+  journal: PLOS ONE 18(4), e0283217 (2023)
   doi: 10.1371/journal.pone.0283217
   type: article
-  topics: [other]
+  topics:
+  - other
+  openalex: W4362522323
+  arxiv: '2210.07292'
+- title: Potential Effects of a Modified Mediterranean Diet on Body Composition in Lipoedema
+  authors:
+  - L. D. Renzo
+  - G. Cinelli
+  - L. Romano
+  - S. Zomparelli
+  - G. L. D. Santis
+  - P. Nocerino
+  - G. Bigioni
+  - L. Arsini
+  - G. Cenname
+  - A. M. Pujia
+  - G. Chiricolo
+  - A. D. LORENZO
+  year: 2021
+  journal: Nutrients 13, 358 (2021)
+  doi: 10.3390/nu13020358
+  openalex: W3122092755
+  type: article
+  topics: []
+  selected: false
+- title: On the Codesign of Scientific Experiments and Industrial Systems
+  authors:
+  - T. Dorigo
+  - P. Vischia
+  - S. Abbas
+  - T. P. Adewumi
+  - L. Alkhaled
+  - L. Arsini
+  - M. Awais
+  - M. Borisyak
+  - A. Bóta
+  - F. Bury
+  - S. Caron
+  - J. Carzon
+  - L. Chen
+  - P. C. Chhipa
+  - P. Christakopoulos
+  - J. D. Piccoli
+  - A. D. Vita
+  - Z. Dimitrov
+  - M. Doro
+  - L. Favaro
+  - F. Ferranti
+  - S. Folgueras
+  - R. Gargouri
+  - N. R. Gauger
+  - A. Giammanco
+  - C. Glaser
+  - T. Golling
+  - J. Gonçalves
+  - H. Han
+  - H. Hanif
+  - L. A. Heinrich
+  - Y. C. Hum
+  - F. Imbert
+  - A. Ipp
+  - M. Kagan
+  - N. K. Syeda
+  - R. Kapoor
+  - A. Khatua
+  - E. J. Kerkhoven
+  - J. Kieseler
+  - T. Kortus
+  - A. K. Singh
+  - M. Köppel
+  - D. Lanchares
+  - A. Lee
+  - P. Leguina
+  - C. Leonidopoulos
+  - G. Levi
+  - B. Li
+  - C. Liu
+  - M. Liwicki
+  - K. Lowenmark
+  - E. Lupi
+  - C. Mancini-Terracciano
+  - D. Maršík
+  - Λ. Μάτσακας
+  - H. Mokayed
+  - F. Nardi
+  - A. Nayebiastaneh
+  - X. T. Nguyen
+  - A. Orio
+  - J. Pan
+  - J. Patel
+  - C. Pellegrino
+  - M. P. Martínez
+  - K. J. Potamianos
+  - S. R. Qasim
+  - M. L. Ravn
+  - L. R. Vergara
+  - H. Reyes-González
+  - H. A. R. Guevara
+  - I. D. Saltas
+  - R. Saini
+  - F. Sandin
+  - A. Schilling
+  - K. Schmidt
+  - N. Serra
+  - S. Shahzad
+  - F. Liwicki
+  - G. C. Strong
+  - K. Tchiorniy
+  - M. Tosi
+  - A. Ustyuzhanin
+  - X. C. Vidal
+  - K. A. Wozniak
+  - M. Wu
+  - Z. Zaher
+  year: 2026
+  doi: 10.48550/arxiv.2603.26613
+  arxiv: '2603.26613'
+  openalex: W7143532662
+  type: preprint
+  topics: []
+  selected: false
+- title: 'Differentiable Autoplanning Algorithm for Proton Therapy Based on Deep Learning: A Proof-of-Concept'
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - R. Faccini
+  - S. Giagu
+  - F. Nicolanti
+  - C. Mancini-Terracciano
+  year: 2026
+  journal: International Journal of Particle Therapy 22, 101967–101967 (2026)
+  doi: 10.1016/j.ijpt.2026.101967
+  openalex: W4414092080
+  type: article
+  topics:
+  - diffopt
+  selected: false
+- title: Progress in End-to-End Optimization of Detectors for Fundamental Physics with Differentiable Programming
+  authors:
+  - M. Aehle
+  - L. Arsini
+  - R. B. Barreiro
+  - A. Belias
+  - F. Bury
+  - S. Cebrián
+  - A. V. Demin
+  - J. E. Dickinson
+  - J. N. Donini
+  - T. Dorigo
+  - M. Doro
+  - N. R. Gauger
+  - A. Giammanco
+  - L. Gray
+  - B. S. González
+  - V. Kain
+  - J. Kieseler
+  - L. Kusch
+  - M. Liwicki
+  - G. Maier
+  - F. Nardi
+  - F. Ratnikov
+  - R. Roussel
+  - R. R. d. Austri
+  - F. Sandin
+  - M. Schenk
+  - B. Scarpa
+  - P. Silva
+  - G. Strong
+  - P. Vischia
+  year: 2023
+  doi: 10.48550/arxiv.2310.05673
+  arxiv: '2310.05673'
+  openalex: W4387560314
+  type: preprint
+  topics:
+  - diffopt
+  selected: false
+- title: Point cloud dosimetry framework for preclinical microbeam radiation therapy
+  authors:
+  - J. Humphreys
+  - C. White
+  - F. Mentzel
+  - D. Bolst
+  - J. Paino
+  - A. C. Tsoi
+  - L. Arsini
+  - F. Scarselli
+  - C. Mancini-Terracciano
+  - A. B. Rosenfeld
+  - M. Tehei
+  - S. Corde
+  - M. Lerch
+  - S. Guatelli
+  - M. Hagenbuchner
+  year: 2025
+  journal: Physica Medica 139, 105198–105198 (2025)
+  doi: 10.1016/j.ejmp.2025.105198
+  openalex: W4415507336
+  type: article
+  topics:
+  - diffopt
+  selected: false
+- title: Fast Dose Distribution Estimation for Proton Pencil Beams with Deep Learning
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - A. D. Gregorio
+  - G. Franciosini
+  - S. Giagu
+  - A. Muscato
+  - A. Schiavi
+  - C. M. Terracciano
+  year: 2024
+  journal: International Journal of Particle Therapy 12, 100341–100341 (2024)
+  doi: 10.1016/j.ijpt.2024.100341
+  openalex: W4401440644
+  type: abstract
+  topics:
+  - diffopt
+  selected: false
+- title: Potential of Very High Energy Electron (FLASH) beams in pancreatic and head-and-neck treatments
+  authors:
+  - A. Muscato
+  - L. Arsini
+  - L. Campana
+  - D. N. Carlotti
+  - A. D. Gregorio
+  - F. D. Felice
+  - C. D. Felice
+  - M. Fischetti
+  - M. Fiore
+  - G. Franciosini
+  - M. Marafini
+  - V. Marè
+  - I. Mattei
+  - M. Pacilio
+  - V. Patera
+  - S. Ramella
+  - A. Schiavi
+  - A. Sciubba
+  - M. Schwarz
+  - M. Toppi
+  - G. Traini
+  - A. Trigilio
+  - A. Sarti
+  year: 2023
+  journal: Radiotherapy and Oncology 182, S383–S385 (2023)
+  doi: 10.1016/s0167-8140(23)08399-8
+  openalex: W4385222760
+  type: article
+  topics:
+  - diffopt
+  selected: false
+- title: Differentiable Optimization of Electron Flash Radiotherapy Treatment Plans with Deep Learning and Backpropagation
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - A. d. Gregorio
+  - G. Franciosini
+  - S. Giagu
+  - A. Muscato
+  - A. Schiavi
+  - C. Mancini-Terracciano
+  year: 2024
+  journal: Physica Medica 125, 103487–103487 (2024)
+  doi: 10.1016/j.ejmp.2024.103487
+  openalex: W4402227556
+  type: abstract
+  topics:
+  - diffopt
+  selected: false
+- title: Application of Recursive Convolutional Layers to a 3D U-Net for Microbeam Radiotherapy dose prediction
+  authors:
+  - C. White
+  - J. Humphreys
+  - D. Bolst
+  - F. Mentzel
+  - A. C. Tsoi
+  - L. Arsini
+  - C. Mancini-Terracciano
+  - F. Scarselli
+  - A. B. Rosenfeld
+  - M. Tehei
+  - S. Corde
+  - B. M. Oborn
+  - M. Lerch
+  - M. Hagenbuchner
+  - S. Guatelli
+  year: 2026
+  journal: Physica Medica 148, 105896–105896 (2026)
+  doi: 10.1016/j.ejmp.2026.105896
+  openalex: W7170097607
+  type: article
+  topics:
+  - diffopt
+  selected: false
+- title: Emulating Nuclear Interaction Models with Deep Learning
+  authors:
+  - L. Arsini
+  - S. Burrello
+  - M. Colonna
+  - S. Giagu
+  - R. Faccini
+  - F. Nicolanti
+  - C. Mancini-Terracciano
+  year: 2026
+  journal: Zenodo (CERN European Organization for Nuclear Research) (2026)
+  doi: 10.5281/zenodo.21717807
+  openalex: W7203977209
+  type: preprint
+  topics:
+  - nuclear
+  selected: false
+- title: Optimization of a β probe for 18F radio-guided surgery
+  authors:
+  - R. Mirabelli
+  - S. Morganti
+  - R. Faccini
+  - L. Arsini
+  - C. Mancini-Terracciano
+  - F. Nicolanti
+  - F. Collamati
+  year: 2026
+  journal: Physica Medica 150, 107183–107183 (2026)
+  doi: 10.1016/j.ejmp.2026.107183
+  openalex: W7214446569
+  type: article
+  topics: []
+  selected: false
