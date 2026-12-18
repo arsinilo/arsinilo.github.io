@@ -1,6 +1,31 @@
 // Interactivity: publication filters (by topic or type, also via #topic in the URL) and the talks map.
 (function () {
   const S = window.SITE || {};
+
+  // Home: career timeline collapsed to the height of the bio, with a button to expand
+  const wrap = document.querySelector('.career-wrap'), bio = document.querySelector('.intro .bio'),
+        btn = document.querySelector('.expand');
+  if (wrap && bio && btn) {
+    let open = false;
+    const fit = () => {
+      const side = getComputedStyle(document.querySelector('.intro')).gridTemplateColumns.split(' ').length > 1;
+      const lim = Math.max(side ? bio.offsetHeight : 0, 150);
+      const full = wrap.scrollHeight > lim + 30;
+      btn.hidden = !full;
+      wrap.classList.toggle('collapsed', full && !open);
+      wrap.style.maxHeight = full && !open ? lim + 'px' : wrap.scrollHeight + 'px';
+    };
+    btn.addEventListener('click', () => {
+      open = !open;
+      btn.setAttribute('aria-expanded', open);
+      btn.textContent = open ? 'Show less ↑' : 'Show full career ↓';
+      fit();
+    });
+    addEventListener('resize', fit);
+    addEventListener('load', fit);
+    fit();
+  }
+
   const btns = [...document.querySelectorAll('.filters button')];
   function apply(f) {
     const b = btns.find(x => x.dataset.f === f) || btns[0];

@@ -27,7 +27,9 @@
 {% endblock %}
 {% block content %}
 <section class="intro">
-  <div>{{ profile.bio|md|safe }}</div>
+  <div class="bio">{{ profile.bio|md|safe }}</div>
+  <div class="career-box">
+  <div class="career-wrap">
   <ol class="career">
     {% for e in career %}
     <li{% if loop.first %} class="now"{% endif %}>
@@ -36,6 +38,9 @@
     </li>
     {% endfor %}
   </ol>
+  </div>
+  <button type="button" class="expand" hidden aria-expanded="false">Show full career ↓</button>
+  </div>
 </section>
 
 <section>
@@ -65,3 +70,5 @@
   <p><a href="talks.html">All {{ talks|length }} talks and the map →</a></p>
 </section>
 {% endblock %}
+
+{% block scripts %}<script src="static/charts.js"></script>{% endblock %}
