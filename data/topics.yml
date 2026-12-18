@@ -2,7 +2,7 @@
 # Papers are linked to a topic by the `topics:` field in publications.yml.
 # New papers get topics suggested automatically by matching `keywords` in the title.
 - id: diffopt
-  title: Differentiable treatment planning
+  title: Differentiable radiotherapy treatment planning
   summary: >-
     Deep-learning dose engines and end-to-end differentiable optimisation of radiotherapy
     plans: VHEE and FLASH electron therapy, proton therapy autoplanning (PRODIGIO).
@@ -16,18 +16,17 @@
 - id: mri
   title: Denoising of ²³Na MRI
   summary: >-
-    Deep-learning denoising of sodium-23 magnetic resonance imaging, where the low signal
+    Measuring quality of deep-learning denoising of sodium-23 magnetic resonance imaging, where the low signal
     makes noise the main limit to image quality.
   keywords: [sodium, 23Na, "Na MRI", denoising, magnetic resonance]
 - id: geant4
   title: Geant4 and Monte Carlo simulation
   summary: >-
     Member of the Geant4 collaboration: benchmarking for biomedical applications (G4-Med),
-    fast emulation of Monte Carlo simulations, teaching Geant4.
+    fast emulation of Monte Carlo simulations.
   keywords: [Geant4, Monte Carlo, G4-Med, benchmarking]
 - id: other
   title: Other interests
   summary: >-
-    Graph neural networks and generative models, complex networks and economic complexity
-    (prediction of mergers & acquisitions).
+    Graph neural networks and generative models, complex networks and economic complexity.
   keywords: [autoencoder, mergers, acquisitions, economic complexity, network]
