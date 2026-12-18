@@ -16,4 +16,4 @@ tagline: "Physicist working on deep learning and differentiable programming for 
 bio: |
   I am a physicist working at the intersection of **Monte Carlo simulation**,
   **deep learning** and **medical physics**. My current project, *PRODIGIO*,
-  develops differentiable, gradient-based inverse optimization for proton therapy.
+  develops differentiable treatment plan optimization methods for proton therapy.
