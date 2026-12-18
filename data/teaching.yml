@@ -1,5 +1,5 @@
 # Courses. One entry per course; list the years in `years`.
-# `materials` is optional: courses without material simply show no links.
+# `materials` and `repos` (GitHub links) are optional: courses without them simply show no links.
 - course: Geant4 course
   within: Detector and Accelerator for Particle Physics
   role: Lecturer

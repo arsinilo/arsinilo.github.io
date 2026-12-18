@@ -17,6 +17,11 @@ body:
   - type: input
     attributes: { label: Year, placeholder: "2025/26" }
     validations: { required: true }
+  - type: input
+    attributes:
+      label: GitHub repository
+      description: "Optional: link to a repo with code / notebooks / exercises for the course"
+      placeholder: "https://github.com/arsinilo/geant4-course"
   - type: textarea
     attributes:
       label: Materials

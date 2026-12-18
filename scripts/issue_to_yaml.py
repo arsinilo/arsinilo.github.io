@@ -98,6 +98,7 @@ def main(kind):
         items = load(path)
         name, year = field(f, "course"), field(f, "year")
         mats = materials(field(f, "materials"))
+        repo = first_url(field(f, "github repository"))
         if year and mats:
             for m in mats:
                 m["year"] = year
@@ -106,10 +107,12 @@ def main(kind):
             if year and year not in e.setdefault("years", []):
                 e["years"].insert(0, year)
             e.setdefault("materials", []).extend(mats)
+            if repo and repo not in e.setdefault("repos", []):
+                e["repos"].append(repo)
         else:
             e = clean({"course": name, "within": field(f, "within"), "role": field(f, "role"),
                        "institution": field(f, "institution"), "years": [year] if year else [],
-                       "materials": mats})
+                       "repos": [repo] if repo else [], "materials": mats})
             items.insert(0, e)
         title = f"{name} ({year})"
     save(path, items)

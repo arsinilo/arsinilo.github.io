@@ -10,6 +10,7 @@
       <span class="muted">{{ c.role }}{% if c.institution %}, {{ c.institution }}{% endif %}</span></div>
       <div class="years">{% for y in c.years or [] %}<span class="tag">{{ y }}</span>{% endfor %}</div>
     </div>
+    {% if c.repos %}<p class="repos">{% for r in c.repos %}<a class="tag" href="{{ r }}">GitHub · {{ r.rstrip('/').split('/')[-1] }}</a>{% endfor %}</p>{% endif %}
     {% if c.materials %}
     <details><summary>Materials ({{ c.materials|length }})</summary>
       <ul>{% for m in c.materials %}<li><a href="{{ m.url }}">{{ m.name }}</a>{% if m.year %} <span class="muted">({{ m.year }})</span>{% endif %}</li>{% endfor %}</ul>
