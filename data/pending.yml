@@ -1,2 +1,351 @@
-# Papers waiting for your review. Managed automatically.
-[]
+# Papers waiting for your review (see the open "New papers" issue). Managed automatically.
+- title: Potential Effects of a Modified Mediterranean Diet on Body Composition in Lipoedema
+  authors:
+  - L. D. Renzo
+  - G. Cinelli
+  - L. Romano
+  - S. Zomparelli
+  - G. L. D. Santis
+  - P. Nocerino
+  - G. Bigioni
+  - L. Arsini
+  - G. Cenname
+  - A. M. Pujia
+  - G. Chiricolo
+  - A. D. LORENZO
+  year: 2021
+  journal: Nutrients 13, 358 (2021)
+  doi: 10.3390/nu13020358
+  openalex: W3122092755
+  type: article
+  topics: []
+  selected: false
+  why: no match
+  key: 10.3390/nu13020358
+- title: On the Codesign of Scientific Experiments and Industrial Systems
+  authors:
+  - T. Dorigo
+  - P. Vischia
+  - S. Abbas
+  - T. P. Adewumi
+  - L. Alkhaled
+  - L. Arsini
+  - M. Awais
+  - M. Borisyak
+  - A. Bóta
+  - F. Bury
+  - S. Caron
+  - J. Carzon
+  - L. Chen
+  - P. C. Chhipa
+  - P. Christakopoulos
+  - J. D. Piccoli
+  - A. D. Vita
+  - Z. Dimitrov
+  - M. Doro
+  - L. Favaro
+  - F. Ferranti
+  - S. Folgueras
+  - R. Gargouri
+  - N. R. Gauger
+  - A. Giammanco
+  - C. Glaser
+  - T. Golling
+  - J. Gonçalves
+  - H. Han
+  - H. Hanif
+  - L. A. Heinrich
+  - Y. C. Hum
+  - F. Imbert
+  - A. Ipp
+  - M. Kagan
+  - N. K. Syeda
+  - R. Kapoor
+  - A. Khatua
+  - E. J. Kerkhoven
+  - J. Kieseler
+  - T. Kortus
+  - A. K. Singh
+  - M. Köppel
+  - D. Lanchares
+  - A. Lee
+  - P. Leguina
+  - C. Leonidopoulos
+  - G. Levi
+  - B. Li
+  - C. Liu
+  - M. Liwicki
+  - K. Lowenmark
+  - E. Lupi
+  - C. Mancini-Terracciano
+  - D. Maršík
+  - Λ. Μάτσακας
+  - H. Mokayed
+  - F. Nardi
+  - A. Nayebiastaneh
+  - X. T. Nguyen
+  - A. Orio
+  - J. Pan
+  - J. Patel
+  - C. Pellegrino
+  - M. P. Martínez
+  - K. J. Potamianos
+  - S. R. Qasim
+  - M. L. Ravn
+  - L. R. Vergara
+  - H. Reyes-González
+  - H. A. R. Guevara
+  - I. D. Saltas
+  - R. Saini
+  - F. Sandin
+  - A. Schilling
+  - K. Schmidt
+  - N. Serra
+  - S. Shahzad
+  - F. Liwicki
+  - G. C. Strong
+  - K. Tchiorniy
+  - M. Tosi
+  - A. Ustyuzhanin
+  - X. C. Vidal
+  - K. A. Wozniak
+  - M. Wu
+  - Z. Zaher
+  year: 2026
+  doi: 10.48550/arxiv.2603.26613
+  arxiv: '2603.26613'
+  openalex: W7143532662
+  type: preprint
+  topics: []
+  selected: false
+  why: no match
+  key: 10.48550/arxiv.2603.26613
+- title: 'Differentiable Autoplanning Algorithm for Proton Therapy Based on Deep Learning: A Proof-of-Concept'
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - R. Faccini
+  - S. Giagu
+  - F. Nicolanti
+  - C. Mancini-Terracciano
+  year: 2026
+  journal: International Journal of Particle Therapy 22, 101967–101967 (2026)
+  doi: 10.1016/j.ijpt.2026.101967
+  openalex: W4414092080
+  type: article
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/j.ijpt.2026.101967
+- title: Progress in End-to-End Optimization of Detectors for Fundamental Physics with Differentiable Programming
+  authors:
+  - M. Aehle
+  - L. Arsini
+  - R. B. Barreiro
+  - A. Belias
+  - F. Bury
+  - S. Cebrián
+  - A. V. Demin
+  - J. E. Dickinson
+  - J. N. Donini
+  - T. Dorigo
+  - M. Doro
+  - N. R. Gauger
+  - A. Giammanco
+  - L. Gray
+  - B. S. González
+  - V. Kain
+  - J. Kieseler
+  - L. Kusch
+  - M. Liwicki
+  - G. Maier
+  - F. Nardi
+  - F. Ratnikov
+  - R. Roussel
+  - R. R. d. Austri
+  - F. Sandin
+  - M. Schenk
+  - B. Scarpa
+  - P. Silva
+  - G. Strong
+  - P. Vischia
+  year: 2023
+  doi: 10.48550/arxiv.2310.05673
+  arxiv: '2310.05673'
+  openalex: W4387560314
+  type: preprint
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.48550/arxiv.2310.05673
+- title: Point cloud dosimetry framework for preclinical microbeam radiation therapy
+  authors:
+  - J. Humphreys
+  - C. White
+  - F. Mentzel
+  - D. Bolst
+  - J. Paino
+  - A. C. Tsoi
+  - L. Arsini
+  - F. Scarselli
+  - C. Mancini-Terracciano
+  - A. B. Rosenfeld
+  - M. Tehei
+  - S. Corde
+  - M. Lerch
+  - S. Guatelli
+  - M. Hagenbuchner
+  year: 2025
+  journal: Physica Medica 139, 105198–105198 (2025)
+  doi: 10.1016/j.ejmp.2025.105198
+  openalex: W4415507336
+  type: article
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/j.ejmp.2025.105198
+- title: Fast Dose Distribution Estimation for Proton Pencil Beams with Deep Learning
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - A. D. Gregorio
+  - G. Franciosini
+  - S. Giagu
+  - A. Muscato
+  - A. Schiavi
+  - C. M. Terracciano
+  year: 2024
+  journal: International Journal of Particle Therapy 12, 100341–100341 (2024)
+  doi: 10.1016/j.ijpt.2024.100341
+  openalex: W4401440644
+  type: abstract
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/j.ijpt.2024.100341
+- title: Potential of Very High Energy Electron (FLASH) beams in pancreatic and head-and-neck treatments
+  authors:
+  - A. Muscato
+  - L. Arsini
+  - L. Campana
+  - D. N. Carlotti
+  - A. D. Gregorio
+  - F. D. Felice
+  - C. D. Felice
+  - M. Fischetti
+  - M. Fiore
+  - G. Franciosini
+  - M. Marafini
+  - V. Marè
+  - I. Mattei
+  - M. Pacilio
+  - V. Patera
+  - S. Ramella
+  - A. Schiavi
+  - A. Sciubba
+  - M. Schwarz
+  - M. Toppi
+  - G. Traini
+  - A. Trigilio
+  - A. Sarti
+  year: 2023
+  journal: Radiotherapy and Oncology 182, S383–S385 (2023)
+  doi: 10.1016/s0167-8140(23)08399-8
+  openalex: W4385222760
+  type: article
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/s0167-8140(23)08399-8
+- title: Differentiable Optimization of Electron Flash Radiotherapy Treatment Plans with Deep Learning and Backpropagation
+  authors:
+  - L. Arsini
+  - B. Caccia
+  - A. Ciardiello
+  - A. d. Gregorio
+  - G. Franciosini
+  - S. Giagu
+  - A. Muscato
+  - A. Schiavi
+  - C. Mancini-Terracciano
+  year: 2024
+  journal: Physica Medica 125, 103487–103487 (2024)
+  doi: 10.1016/j.ejmp.2024.103487
+  openalex: W4402227556
+  type: abstract
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/j.ejmp.2024.103487
+- title: Application of Recursive Convolutional Layers to a 3D U-Net for Microbeam Radiotherapy dose prediction
+  authors:
+  - C. White
+  - J. Humphreys
+  - D. Bolst
+  - F. Mentzel
+  - A. C. Tsoi
+  - L. Arsini
+  - C. Mancini-Terracciano
+  - F. Scarselli
+  - A. B. Rosenfeld
+  - M. Tehei
+  - S. Corde
+  - B. M. Oborn
+  - M. Lerch
+  - M. Hagenbuchner
+  - S. Guatelli
+  year: 2026
+  journal: Physica Medica 148, 105896–105896 (2026)
+  doi: 10.1016/j.ejmp.2026.105896
+  openalex: W7170097607
+  type: article
+  topics:
+  - diffopt
+  selected: false
+  why: keywords in the title
+  key: 10.1016/j.ejmp.2026.105896
+- title: Emulating Nuclear Interaction Models with Deep Learning
+  authors:
+  - L. Arsini
+  - S. Burrello
+  - M. Colonna
+  - S. Giagu
+  - R. Faccini
+  - F. Nicolanti
+  - C. Mancini-Terracciano
+  year: 2026
+  journal: Zenodo (CERN European Organization for Nuclear Research) (2026)
+  doi: 10.5281/zenodo.21717807
+  openalex: W7203977209
+  type: preprint
+  topics:
+  - nuclear
+  selected: false
+  why: keywords in the title
+  key: 10.5281/zenodo.21717807
+- title: Optimization of a β probe for 18F radio-guided surgery
+  authors:
+  - R. Mirabelli
+  - S. Morganti
+  - R. Faccini
+  - L. Arsini
+  - C. Mancini-Terracciano
+  - F. Nicolanti
+  - F. Collamati
+  year: 2026
+  journal: Physica Medica 150, 107183–107183 (2026)
+  doi: 10.1016/j.ejmp.2026.107183
+  openalex: W7214446569
+  type: article
+  topics: []
+  selected: false
+  why: no match
+  key: 10.1016/j.ejmp.2026.107183
