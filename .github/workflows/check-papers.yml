@@ -1,19 +1,18 @@
-# Ogni lunedì: cerca nuovi paper (Scopus + ORCID/OpenAlex) e aggiorna le citazioni.
-# Paper nuovi -> Pull Request (ti arriva la notifica). Merge = aggiungi, Close = scarta.
-name: Controlla nuovi paper
+# Every Monday: look for new papers (ORCID/OpenAlex, Scopus) and refresh citations.
+# New papers -> an issue with checkboxes (you get a notification). Tick, then close the issue.
+name: Check new papers
 on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
-  # riparte anche quando cambiano lo script o le aree di ricerca
-  push:
+  push:  # also runs when the search script or the research areas change
     branches: [main]
-    paths: [scripts/fetch_papers.py, data/topics.yml]
+    paths: [scripts/fetch_papers.py, scripts/review.py, data/topics.yml]
 permissions:
   contents: write
-  pull-requests: write
+  issues: write
   actions: write
-  models: read      # modello AI gratuito (GitHub Models) per suggerire gli argomenti
+concurrency: { group: papers }
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -25,49 +24,28 @@ jobs:
       - id: fetch
         run: python scripts/fetch_papers.py
         env:
-          SCOPUS_API_KEY: "${{ secrets.SCOPUS_API_KEY }}"
-      # Un modello AI gratuito (GitHub Models) propone l'area di ricerca dei paper nuovi
-      - id: ai
-        if: steps.fetch.outputs.new_papers != '0'
-        continue-on-error: true
-        uses: actions/ai-inference@v1
-        with:
-          prompt-file: ${{ runner.temp }}/ai_prompt.txt
-          model: openai/gpt-4.1-mini
-          max-tokens: 2000
-      - id: apply
-        if: steps.fetch.outputs.new_papers != '0'
-        continue-on-error: true
-        run: python scripts/apply_ai.py "${{ steps.ai.outputs.response-file }}"
-      # Le citazioni si aggiornano da sole, direttamente su main
-      - name: Salva metriche
+          SCOPUS_API_KEY: ${{ secrets.SCOPUS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # optional: AI suggestion of research areas
+      - name: Save citations and pending papers
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/metrics.json
+          git add data/
           if ! git diff --cached --quiet; then
-            git commit -m "Aggiorna citazioni" && git push
-            gh workflow run deploy.yml   # i push del bot non fanno ripartire il deploy da soli
+            git commit -m "Update citations / papers to review" && git push
+            gh workflow run deploy.yml   # pushes by the bot do not trigger the deploy by themselves
           fi
         env: { GH_TOKEN: "${{ github.token }}" }
-      - name: Proponi i nuovi paper
-        uses: peter-evans/create-pull-request@v7
-        with:
-          branch: auto/nuovi-paper
-          delete-branch: true
-          add-paths: data/publications.yml
-          commit-message: "Nuovi paper / aggiornamento dati paper"
-          title: "📄 ${{ steps.fetch.outputs.new_papers }} nuovi paper trovati"
-          labels: nuovi-paper
-          body: |
-            Ho trovato questi paper a tuo nome (Scopus / ORCID). Può contenere anche completamenti automatici di paper già presenti (es. lista autori, preprint diventato articolo).
-
-            ${{ steps.apply.outputs.new_titles || steps.fetch.outputs.new_titles }}
-
-            **Cosa fare:**
-            - tutti giusti → *Merge*
-            - nessuno è tuo → *Close* (non verranno più proposti)
-            - solo alcuni → in *Files changed* modifica `data/publications.yml`, cancella quelli sbagliati, poi *Merge*
-            - argomenti (`topics`) suggeriti dal titolo: correggili se serve; `selected: true` per metterlo in evidenza
-
-            <!-- paper-ids: ${{ steps.fetch.outputs.new_ids }} -->
+      - name: Open or update the review issue
+        if: steps.fetch.outputs.pending != '0'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          num=$(gh issue list --label nuovi-paper --state open --json number --jq '.[0].number // empty')
+          old=""
+          [ -n "$num" ] && old=$(gh issue view "$num" --json body --jq .body)
+          python scripts/review.py render "${{ github.repository_owner }}" "$old" > "$RUNNER_TEMP/body.md"
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file "$RUNNER_TEMP/body.md" --title "📄 ${{ steps.fetch.outputs.pending }} new papers to review"
+          else
+            gh issue create --label nuovi-paper --body-file "$RUNNER_TEMP/body.md" --title "📄 ${{ steps.fetch.outputs.pending }} new papers to review"
+          fi

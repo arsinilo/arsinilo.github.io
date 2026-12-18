@@ -1,56 +1,54 @@
-# CV e sito personale
+# Personal website and CV
 
-Un solo posto per i tuoi dati (`data/*.yml`) → sito su GitHub Pages **e** CV in PDF, sempre allineati.
+One place for all the data (`data/*.yml`) → the website on GitHub Pages **and** the PDF CV, always in sync.
+
+## How to update it
+
+| What | How |
+|---|---|
+| **New papers** | Nothing to do. Every Monday the repo looks for new papers linked to your ORCID (and Scopus, when available). If it finds any, it opens an issue **“📄 new papers to review”** and you get a notification. Tick/untick the boxes (add, research area, highlight) and **close the issue**: the papers are added and the site updates. Close it as *not planned* to reject all. Rejected papers are never proposed again. |
+| **Citations / h-index** | Automatic, every Monday. |
+| **New talk** | *Issues → New issue → 🎤 New talk*. Fill in the form (works on the phone; you can drag the slides PDF in). It is added straight away and the issue closes itself. |
+| **Teaching / material** | *Issues → New issue → 📚 Teaching*. If the course already exists, only the year and the material are added. |
+| **Supervised thesis** | *Issues → New issue → 🎓 Supervised thesis*. |
+| **Anything else** | Edit the YAML file directly on GitHub (pencil icon) and commit: the site rebuilds in ~2 minutes. |
+
+The PDF CV is at `https://<user>.github.io/cv/cv.pdf` (while the repo is private: *Actions → Build e pubblica → Artifacts*).
+
+## What is where
 
 ```
 data/
-  profile.yml        chi sei, bio, interessi, link (ORCID, INSPIRE…)
-  publications.yml   paper (i nuovi arrivano da Scopus/ORCID via Pull Request)
-  topics.yml         aree di ricerca (card in homepage) + parole chiave per l'auto-tag
-  supervision.yml    tesi co-supervisionate
-  talks.yml          talk, seminari, poster (con coordinate per la mappa)
-  teaching.yml       corsi (un'entrata per corso, con gli anni) e materiali facoltativi
-  cv.yml             posizioni, formazione, premi, scuole, competenze
-  metrics.json       citazioni e h-index (aggiornato in automatico, non toccarlo)
-  ignored.yml        paper da non proporre più (omonimi, scartati)
-templates/site/      pagine HTML del sito (Jinja2)
-templates/cv/        template LaTeX del CV
-static/              CSS, grafici, e static/teaching/ per i PDF delle lezioni
-build.py             genera _site/ (sito + cv/cv.tex)
+  profile.yml        name, bio, links (ORCID, Scopus…)
+  cv.yml             positions, education, grants & awards, schools, skills, languages
+  publications.yml   papers (type and research areas)
+  topics.yml         research areas = cards on the home page (+ keywords used to suggest them)
+  talks.yml          talks (cv: true -> included in the PDF selection)
+  teaching.yml       courses, one entry per course with its years; materials optional
+  supervision.yml    co-supervised theses
+  pending.yml        papers waiting for review (automatic)
+  ignored.yml        rejected papers (automatic)
+  metrics.json       citations and h-index (automatic)
+templates/site/      HTML pages (Jinja2)
+templates/cv/        LaTeX CV template (moderncv)
+static/              CSS, JS, and static/teaching/ for lecture PDFs
+build.py             builds _site/ (website + cv/cv.tex)
 ```
 
-## Come si aggiorna
+**Paper types** (article, review, proceedings, conference abstract, preprint) come from the databases.
+**Research areas** are suggested by matching the keywords in `data/topics.yml` with the title, or by an AI model
+if the optional `GEMINI_API_KEY` secret is set (free key from Google AI Studio). You confirm them in the review issue.
 
-| Cosa | Come |
-|---|---|
-| **Nuovo paper** | Niente: ogni lunedì una Action cerca su Scopus (tuo Author ID) e OpenAlex (tuo ORCID). Se trova qualcosa apre una PR con tipo e argomento già suggeriti (l'argomento lo propone un modello AI gratuito di GitHub Models leggendo titolo e abstract, con una riga di motivazione; se non è disponibile usa le parole chiave di `topics.yml`), e GitHub ti manda una mail. *Merge* = aggiungi, *Close* = scarta (non te lo ripropone). |
-| **Citazioni / h-index** | Automatico, ogni lunedì (da Scopus se c'è la chiave, altrimenti OpenAlex). |
-| **Nuovo talk** | *Issues → New issue → 🎤 Nuovo talk*. Compili il modulo (anche da telefono, puoi trascinare il PDF delle slide). Si apre una PR già pronta: *Merge*. La città viene geolocalizzata per la mappa. |
-| **Corsi / materiale didattico** | *Issues → New issue → 📚 Teaching*. Se il corso esiste già aggiunge solo l'anno e i materiali. |
-| **Tesi co-supervisionate** | *Issues → New issue → 🎓 Supervised thesis*. |
-| **Talk nella selezione del CV** | in `data/talks.yml` metti `cv: true` ai talk da mostrare nel PDF (se nessuno lo ha, li mostra tutti). |
-| **Tutto il resto** | Modifica il file YAML direttamente dal sito di GitHub (icona matita) e salva: il sito si ricostruisce da solo in ~2 minuti. |
+## Going public
 
-Il CV in PDF è sempre su `https://<utente>.github.io/cv/cv.pdf`.
+1. *Settings → General → Change visibility → Public*.
+2. *Settings → Pages → Source*: **GitHub Actions**.
+3. *Settings → Secrets and variables → Actions → Variables*: add `PUBLISH_SITE` = `true`.
 
-## Prima configurazione (una volta sola)
-
-1. Crea il repo **`<utente>.github.io`** (pubblico) e carica questi file.
-2. Quando vuoi andare online: rendi pubblico il repo, *Settings → Pages → Source*: **GitHub Actions**, e in *Settings → Secrets and variables → Actions → Variables* crea `PUBLISH_SITE` = `true`. Finché il repo è privato il CV PDF si scarica da *Actions → Build e pubblica → Artifacts*.
-3. *Settings → Actions → General → Workflow permissions*: **Read and write** e spunta **Allow GitHub Actions to create and approve pull requests**.
-4. *Issues → Labels*: crea le etichette `talk`, `didattica`, `tesi`, `nuovi-paper`.
-5. Scopus: crea una API key gratuita su https://dev.elsevier.com (account istituzionale) e salvala in *Settings → Secrets and variables → Actions* come `SCOPUS_API_KEY`. Senza chiave funziona lo stesso con ORCID/OpenAlex.
-6. *Actions → Controlla nuovi paper → Run workflow* per il primo import: completa autori e citazioni dei paper esistenti e ti propone quelli mancanti in una PR.
-7. Assicurati di ricevere le notifiche: *Watch → All activity* sul repo (o almeno le PR).
-
-## In locale (facoltativo)
+## Locally (optional)
 
 ```bash
 pip install -r requirements.txt
 python build.py --serve      # http://localhost:8000
 cd _site/cv && latexmk -pdf cv.tex
 ```
-
-## Overleaf
-
-Non serve più per il CV, ma se vuoi continuare a usarlo: Overleaf (piano a pagamento o istituzionale) può sincronizzarsi con un repo GitHub. In alternativa apri `_site/cv/cv.tex` generato e incollalo su Overleaf quando vuoi ritoccarlo a mano.

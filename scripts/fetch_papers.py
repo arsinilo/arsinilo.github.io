@@ -8,9 +8,10 @@ Sources, merged and de-duplicated by DOI / title:
             citation counts when Scopus is not configured.
 
 New papers (not in publications.yml nor in ignored.yml) are appended to
-publications.yml; the workflow then opens a Pull Request so you decide.
+data/pending.yml.
 Metrics go to data/metrics.json.
-Writes to $GITHUB_OUTPUT: new_papers, new_ids, new_titles.
+New papers go to data/pending.yml and are reviewed in an issue (scripts/review.py).
+Writes to $GITHUB_OUTPUT: new_papers, pending.
 """
 import datetime as dt
 import json
@@ -73,14 +74,39 @@ def fix_case(title):
     return title
 
 
-def ai_prompt(papers, topics):
+def classify_ai(papers, topics):
+    """Optional: if the GEMINI_API_KEY secret exists (free key from https://aistudio.google.com),
+    a Gemini model reads title + abstract and picks the research areas.
+    Returns {index: (topics, reason)}; {} means "use keywords"."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key or not papers:
+        return {}
     areas = "\n".join(f"- {t['id']}: {t['title']}. {t.get('summary', '')}" for t in topics)
     items = "\n\n".join(f"[{i}] {p['title']}\nVenue: {p.get('journal') or p.get('type')}\n"
                          f"Abstract: {(p.get('_abstract') or 'n/a')[:1500]}" for i, p in enumerate(papers))
-    return (f"You classify physics papers into the research areas of a researcher's website.\n"
-            f"Areas:\n{areas}\n\nPapers:\n{items}\n\n"
-            "For each paper choose 1 or 2 area ids (use 'other' if nothing fits) and give a one-sentence reason. "
-            'Answer only with JSON, no code fences: {"papers": [{"i": 0, "topics": ["id"], "reason": "..."}]}')
+    prompt = (f"You classify physics papers into the research areas of a researcher's website.\n"
+              f"Areas:\n{areas}\n\nPapers:\n{items}\n\n"
+              "For each paper choose 1 or 2 area ids (use 'other' if nothing fits) and give a short reason. "
+              'Answer only with JSON: {"papers": [{"i": 0, "topics": ["id"], "reason": "..."}]}')
+    model = os.environ.get("AI_MODEL") or "gemini-2.5-flash"
+    try:
+        r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                          headers={"x-goog-api-key": key, "Content-Type": "application/json"}, timeout=120,
+                          json={"contents": [{"parts": [{"text": prompt}]}],
+                                "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
+        r.raise_for_status()
+        text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        out = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
+        valid = {t["id"] for t in topics}
+        res = {}
+        for x in out.get("papers", []):
+            tps = [t for t in x.get("topics", []) if t in valid][:2]
+            if tps:
+                res[int(x["i"])] = (tps, "AI: " + x.get("reason", ""))
+        return res
+    except Exception as exc:
+        NOTES.append(f"AI classification failed: {str(exc)[:300]}")
+        return {}
 
 
 def h_index(counts):
@@ -202,6 +228,11 @@ def main():
         if twin.get("type") == "preprint" and rec.get("type") != "preprint":
             twin.update(type=rec["type"], journal=rec["journal"])
 
+    # papers already waiting in the review window
+    pend_path = DATA / "pending.yml"
+    pending = (yaml.safe_load(pend_path.read_text(encoding="utf-8")) or []) if pend_path.exists() else []
+    waiting = set().union(*(keys(p) for p in pending)) if pending else set()
+
     # match with what is already in publications.yml
     new = []
     for rec in found:
@@ -215,7 +246,7 @@ def main():
                     mine[f] = rec[f]
             if mine.get("type") == "preprint" and rec.get("type") != "preprint":
                 mine.update(type=rec["type"], journal=rec["journal"])   # preprint got published
-        elif not ({k.split(":", 1)[1] for k in keys(rec)} & ignored):
+        elif not ({k.split(":", 1)[1] for k in keys(rec)} & ignored) and not (keys(rec) & waiting):
             e = {k: v for k, v in rec.items() if k != "citations" and v not in ("", None, [])}
             if e["title"].upper() == e["title"]:
                 e["type"] = "abstract"          # conference abstract published in a journal supplement
@@ -224,10 +255,13 @@ def main():
             e["selected"] = False
             new.append(e)
 
-    for e in new:
-        e["_why"] = "keywords in the title" if e["topics"] else "no match, please choose"
-    if new:  # the workflow asks a free AI model (actions/ai-inference) and then runs apply_ai.py
-        Path(os.environ.get("RUNNER_TEMP", "/tmp"), "ai_prompt.txt").write_text(ai_prompt(new, topics), encoding="utf-8")
+    ai = classify_ai(new, topics)
+    for i, e in enumerate(new):
+        if ai.get(i):
+            e["topics"], e["why"] = ai[i]
+        else:
+            e["why"] = "keywords in the title" if e["topics"] else "no match"
+        e.pop("_abstract", None)
 
     def pid(p):
         return norm_doi(p.get("doi")) or p.get("scopus") or p.get("openalex") or norm_title(p.get("title"))
@@ -243,33 +277,30 @@ def main():
     }
     if found:
         (DATA / "metrics.json").write_text(json.dumps(metrics, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    save_pubs(pubs)
 
-    pubs += [{k: v for k, v in e.items() if not k.startswith("_")} for e in new]
-    with pubs_path.open("w", encoding="utf-8") as f:
-        f.write("# Publications. New ones arrive automatically (Scopus / ORCID) as a Pull Request.\n"
-                "# type: article | review | proceedings | abstract | preprint | thesis   (set automatically, you can override)\n"
-                "# topics: ids from data/topics.yml (suggested automatically from the title)\n"
-                "# selected: true -> highlighted\n")
-        yaml.safe_dump(pubs, f, allow_unicode=True, sort_keys=False, width=1000)
-
-    print(f"New papers: {len(new)}")
+    # new papers wait in data/pending.yml; the workflow shows them in an issue with checkboxes
+    for e in new:
+        e["key"] = pid(e)
+    pending += new
+    pend_path.write_text("# Papers waiting for your review (see the open \"New papers\" issue). Managed automatically.\n"
+                         + yaml.safe_dump(pending, allow_unicode=True, sort_keys=False, width=1000), encoding="utf-8")
+    print(f"New papers: {len(new)}, waiting for review: {len(pending)}")
     for e in new:
         print("  +", e["title"])
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
-            fh.write(f"new_papers={len(new)}\n")
-            fh.write(f"new_ids={','.join(pid(e) for e in new)}\n")
-            fh.write("new_titles<<EOF\n" + pr_list(new) + "\nEOF\n")
-    Path(os.environ.get("RUNNER_TEMP", "/tmp"), "new_papers.json").write_text(
-        json.dumps([{"id": pid(e), "title": e["title"], "year": e["year"], "doi": e.get("doi", ""),
-                     "topics": e["topics"], "why": e["_why"]} for e in new]), encoding="utf-8")
+            fh.write(f"new_papers={len(new)}\npending={len(pending)}\n")
 
 
-def pr_list(new):
-    return "\n".join(
-        f"- **{e['title']}** ({e['year']})" + (f" · https://doi.org/{e['doi']}" if e.get("doi") else "")
-        + f"\n  - topics: `{', '.join(e['topics']) or '—'}` ({e.get('_why') or e.get('why')})"
-        for e in new)
+def save_pubs(pubs):
+    with (DATA / "publications.yml").open("w", encoding="utf-8") as f:
+        f.write("# Publications. New ones are found automatically (ORCID / Scopus) and you approve them\n"
+                "# from the \"New papers\" issue. You can also edit this file by hand.\n"
+                "# type: article | review | proceedings | abstract | preprint | thesis\n"
+                "# topics: ids from data/topics.yml   ·   selected: true -> highlighted\n")
+        yaml.safe_dump(pubs, f, allow_unicode=True, sort_keys=False, width=1000)
+
 
 if __name__ == "__main__":
     main()

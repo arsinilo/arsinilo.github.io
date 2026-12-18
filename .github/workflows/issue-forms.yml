@@ -1,0 +1,34 @@
+# You fill the "New talk" / "Teaching" / "Supervised thesis" form -> the entry is added
+# directly to the data, the site rebuilds, and the issue is closed with a confirmation.
+name: Add from form
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  add:
+    # only issues opened by you (once public, anyone can open issues)
+    if: >-
+      github.event.issue.user.login == github.repository_owner &&
+      (contains(github.event.issue.labels.*.name, 'talk') || contains(github.event.issue.labels.*.name, 'didattica') || contains(github.event.issue.labels.*.name, 'tesi'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -r requirements.txt
+      - id: conv
+        run: python scripts/issue_to_yaml.py ${{ contains(github.event.issue.labels.*.name, 'talk') && 'talk' || (contains(github.event.issue.labels.*.name, 'tesi') && 'thesis' || 'teaching') }}
+        env: { ISSUE_BODY: "${{ github.event.issue.body }}" }
+      - env: { GH_TOKEN: "${{ github.token }}", TITLE: "${{ steps.conv.outputs.title }}" }
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          git commit -m "Add: $TITLE (#${{ github.event.issue.number }})"
+          git push
+          gh workflow run deploy.yml
+          gh issue close ${{ github.event.issue.number }} --comment "✅ Added: **$TITLE**. The site and the CV update in ~2 minutes. To change it, edit the file in \`data/\` or tell me."
