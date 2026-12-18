@@ -158,7 +158,8 @@ def from_openalex(orcid):
             journal = loc.get("display_name") or ""
             if journal:
                 journal += f" {b['volume']}" if b.get("volume") else ""
-                pages = "–".join(x for x in (b.get("first_page"), b.get("last_page")) if x)
+                fp, lp = b.get("first_page"), b.get("last_page")
+                pages = fp if (not lp or lp == fp) else f"{fp}–{lp}" if fp else ""
                 journal += f", {pages}" if pages else ""
                 journal += f" ({year})"
             arxiv = ""
