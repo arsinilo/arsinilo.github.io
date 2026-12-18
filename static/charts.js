@@ -47,7 +47,7 @@
   const m = document.getElementById('map');
   if (m && window.L) {
     const map = L.map(m, { scrollWheelZoom: false, worldCopyJump: true });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '© OpenStreetMap, © CARTO' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
     const byCity = {};
     (S.talks || []).forEach(t => { (byCity[t.lat + ',' + t.lon] ||= []).push(t); });
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
